@@ -1,0 +1,179 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="little-home/my-children/children-list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      {{ childProfile?.firstName | titlecase }} {{ childProfile?.middleName | titlecase }} {{ childProfile?.lastName |
+      titlecase }} {{ 'CHILD_PROFILE.TITLE' | translate }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Profile Card -->
+  <ion-card class="profile-card text-center m-2">
+    <div class="profile-header mt-3">
+      <div class="avatar-container">
+        <ion-avatar class="user-avatar">
+          <img *ngIf="childProfile?.profilePic; else defaultAvatar" [src]="(childProfile?.profilePic | sanitize)"
+            alt="{{ 'CHILD_PROFILE.AVATAR_ALT' | translate }}">
+          <ng-template #defaultAvatar>
+            <img alt="{{ 'CHILD_PROFILE.DEFAULT_AVATAR_ALT' | translate }}" src="../assets/avatar/both avatar.webp">
+          </ng-template>
+        </ion-avatar>
+      </div>
+
+      <div class="user-info mt-3">
+        <span class="h6 fw-bold">
+          {{ childProfile?.firstName | titlecase }} {{ childProfile?.middleName | titlecase }} {{ childProfile?.lastName
+          | titlecase }}
+        </span>
+        <p class="user-email pb-0">{{ 'CHILD_PROFILE.DOB' | translate }}: {{ childProfile?.dob | date:'longDate' }}</p>
+      </div>
+    </div>
+  </ion-card>
+
+  <!-- View-Only Permission Summary Card (Shows if any permission is TRUE) -->
+  <ion-card class="details-card card-content-ios m-2"
+    *ngIf="childProfile?.childOtherPermission?.allergy || childProfile?.childOtherPermission?.foodAllergy || childProfile?.childOtherPermission?.photoAllowed || childProfile?.childOtherPermission?.otherPermission">
+    <ion-card-header color="light">
+      <div class="d-flex flex-row justify-content-between align-items-center">
+        <ion-card-subtitle>{{ 'CHILD_PROFILE.PERMISSIONS' | translate }}</ion-card-subtitle>
+        <div class="d-flex align-items-center" *ngIf="loggedInUser?.role === 'guardian'">
+          <ion-button *ngIf="!isEditingPermissions" fill="clear" size="small" (click)="toggleEditPermissions()">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button *ngIf="isEditingPermissions" fill="clear" size="small" (click)="savePermissions()">
+            <ion-icon slot="icon-only" name="checkmark-outline"></ion-icon>
+          </ion-button>
+          <ion-button *ngIf="isEditingPermissions" fill="clear" size="small" (click)="isEditingPermissions = false">
+            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- ALLERGY -->
+      <ion-item lines="none" *ngIf="isEditingPermissions || childProfile.childOtherPermission.allergy">
+        <ion-checkbox *ngIf="isEditingPermissions" [(ngModel)]="childProfile.childOtherPermission.allergy" slot="start">
+        </ion-checkbox>
+        <ion-label class="ion-text-wrap">
+          <strong>{{ 'CHILD_FORM.ALLERGY' | translate }}</strong><br />
+          <ng-container *ngIf="isEditingPermissions">
+            <ion-input [(ngModel)]="childProfile.childOtherPermission.allergyDesc"
+              placeholder="{{ 'CHILD_PROFILE.NO_DESC' | translate }}" fill="outline">
+            </ion-input>
+          </ng-container>
+          <ng-container *ngIf="!isEditingPermissions && childProfile.childOtherPermission.allergy">
+            {{ childProfile.childOtherPermission.allergyDesc || ('CHILD_PROFILE.NO_DESC' | translate) |titlecase}}
+          </ng-container>
+        </ion-label>
+      </ion-item>
+
+      <!-- PHOTO ALLOWED -->
+      <ion-item lines="none" *ngIf="isEditingPermissions || childProfile.childOtherPermission.photoAllowed">
+        <ion-checkbox *ngIf="isEditingPermissions" [(ngModel)]="childProfile.childOtherPermission.photoAllowed"
+          slot="start">
+        </ion-checkbox>
+        <ion-label class="ion-text-wrap">
+          <strong>{{ 'CHILD_FORM.PHOTO_ALLOWED' | translate }}</strong><br />
+          <ng-container *ngIf="isEditingPermissions">
+            <ion-input [(ngModel)]="childProfile.childOtherPermission.photoDesc"
+              placeholder="{{ 'CHILD_PROFILE.NO_DESC' | translate }}" fill="outline">
+            </ion-input>
+          </ng-container>
+          <ng-container *ngIf="!isEditingPermissions && childProfile.childOtherPermission.photoAllowed">
+            {{ childProfile.childOtherPermission.photoDesc || ('CHILD_PROFILE.NO_DESC' | translate) |titlecase}}
+          </ng-container>
+        </ion-label>
+      </ion-item>
+
+      <!-- FOOD ALLERGY -->
+      <ion-item lines="none" *ngIf="isEditingPermissions || childProfile.childOtherPermission.foodAllergy">
+        <ion-checkbox *ngIf="isEditingPermissions" [(ngModel)]="childProfile.childOtherPermission.foodAllergy"
+          slot="start">
+        </ion-checkbox>
+        <ion-label class="ion-text-wrap">
+          <strong>{{ 'CHILD_FORM.FOOD_ALLERGY' | translate }}</strong><br />
+          <ng-container *ngIf="isEditingPermissions">
+            <ion-input [(ngModel)]="childProfile.childOtherPermission.foodDesc"
+              placeholder="{{ 'CHILD_PROFILE.NO_DESC' | translate }}" fill="outline">
+            </ion-input>
+          </ng-container>
+          <ng-container *ngIf="!isEditingPermissions && childProfile.childOtherPermission.foodAllergy">
+            {{ childProfile.childOtherPermission.foodDesc || ('CHILD_PROFILE.NO_DESC' | translate) |titlecase}}
+          </ng-container>
+        </ion-label>
+      </ion-item>
+
+      <!-- OTHER PERMISSION -->
+      <ion-item lines="none" *ngIf="isEditingPermissions || childProfile.childOtherPermission.otherPermission">
+        <ion-checkbox *ngIf="isEditingPermissions" [(ngModel)]="childProfile.childOtherPermission.otherPermission"
+          slot="start">
+        </ion-checkbox>
+        <ion-label class="ion-text-wrap">
+          <strong>{{ 'CHILD_FORM.OTHER_PERMISSION' | translate }}</strong><br />
+          <ng-container *ngIf="isEditingPermissions">
+            <ion-input [(ngModel)]="childProfile.childOtherPermission.otherPermissionDesc"
+              placeholder="{{ 'CHILD_PROFILE.NO_DESC' | translate }}" fill="outline">
+            </ion-input>
+          </ng-container>
+          <ng-container *ngIf="!isEditingPermissions && childProfile.childOtherPermission.otherPermission">
+            {{ childProfile.childOtherPermission.otherPermissionDesc || ('CHILD_PROFILE.NO_DESC' | translate)
+            |titlecase}}
+          </ng-container>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Supervisor Details -->
+  <ion-card class="details-card" *ngIf="loggedInUser?.role === 'guardian'">
+    <ion-card-header color="light">
+      <ion-card-subtitle>{{ 'CHILD_PROFILE.SUPERVISOR_INFO' | translate }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content class="p-2">
+      <p><strong>{{ 'CHILD_PROFILE.NAME' | translate }}:</strong> {{ supervisorDetails?.firstName | titlecase }} {{
+        supervisorDetails?.middleName | titlecase }} {{ supervisorDetails?.lastName | titlecase }}</p>
+      <p><strong>{{ 'CHILD_PROFILE.PHONE' | translate }}:</strong> {{ supervisorDetails?.contactNo }}</p>
+      <p><strong>{{ 'CHILD_PROFILE.EMAIL' | translate }}:</strong> {{ supervisorDetails?.emailId }}</p>
+      <p><strong>{{ 'CHILD_PROFILE.ADDRESS' | translate }}:</strong>
+        {{ supervisorDetails?.address?.firstLine | titlecase }},
+        {{ supervisorDetails?.address?.secondLine ? supervisorDetails?.address?.secondLine + ', ' : '' | titlecase }}
+        {{ supervisorDetails?.address?.dist | titlecase }},
+        {{ supervisorDetails?.address?.state | titlecase }},
+        {{ supervisorDetails?.address?.country | titlecase }} - {{ supervisorDetails?.address?.pin }}
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Guardian Segment -->
+  <ion-segment [(ngModel)]="selectedSegment" value="Primary Guardian" class="p-3"
+    *ngIf="childProfile?.primaryGuardianId || childProfile?.secondaryGuardianId">
+    <ion-segment-button value="Primary Guardian" *ngIf="childProfile?.primaryGuardianId">
+      <ion-label>{{ 'CHILD_PROFILE.PRIMARY_GUARDIAN' | translate }}</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="Secondary Guardian" *ngIf="childProfile?.secondaryGuardianId">
+      <ion-label>{{ 'CHILD_PROFILE.SECONDARY_GUARDIAN' | translate }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Conditionally Render Guardian Information -->
+  <ion-card class="details-card mb-3" *ngIf="selectedSegment === 'Primary Guardian' && childProfile?.primaryGuardianId">
+    <app-primary-guardian [primaryGuardianId]="childProfile?.primaryGuardianId"></app-primary-guardian>
+  </ion-card>
+
+  <ion-card class="details-card mb-3"
+    *ngIf="selectedSegment === 'Secondary Guardian' && childProfile?.secondaryGuardianId">
+    <app-secondary-guardian [secondaryGuardianId]="childProfile?.secondaryGuardianId"></app-secondary-guardian>
+  </ion-card>
+
+</ion-content>

@@ -1,0 +1,110 @@
+<ion-content class="ion-padding">
+  <form [formGroup]="createSupervisorForm" (ngSubmit)="onSubmit()">
+
+    <!-- First Name -->
+    <ion-item>
+      <ion-input type="text" placeholder="{{ 'supervisor.firstName' | translate }}*"
+                 formControlName="firstName"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('firstName')?.invalid && createSupervisorForm.get('firstName')?.touched" class="error-message mx-3">
+      {{ 'supervisor.required.firstName' | translate }}
+    </div>
+
+    <!-- Middle Name -->
+    <ion-item>
+      <ion-input type="text" placeholder="{{ 'supervisor.middleName' | translate }}"
+                 formControlName="middleName"></ion-input>
+    </ion-item>
+
+    <!-- Last Name -->
+    <ion-item>
+      <ion-input type="text" placeholder="{{ 'supervisor.lastName' | translate }}*"
+                 formControlName="lastName"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('lastName')?.invalid && createSupervisorForm.get('lastName')?.touched" class="error-message mx-3">
+      {{ 'supervisor.required.lastName' | translate }}
+    </div>
+
+    <!-- Email -->
+    <ion-item>
+      <ion-input type="email" placeholder="{{ 'supervisor.email' | translate }}*"
+                 formControlName="emailId"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('emailId')?.invalid && createSupervisorForm.get('emailId')?.touched" class="error-message mx-3">
+      {{ 'supervisor.required.email' | translate }}
+    </div>
+
+    <!-- Contact Number -->
+    <ion-item>
+      <ion-input type="tel" placeholder="{{ 'supervisor.contactNo' | translate }}*"
+                 formControlName="contactNo"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('contactNo')?.invalid && createSupervisorForm.get('contactNo')?.touched" class="error-message mx-3">
+      {{ 'supervisor.required.contactNo' | translate }}
+    </div>
+
+    <!-- Date of Birth -->
+    <ion-item>
+      <ion-input type="date" placeholder="{{ 'supervisor.dob' | translate }}" formControlName="dob"></ion-input>
+    </ion-item>
+
+    <!-- Address Section -->
+    <div class="ion-padding">
+      <h5>{{ 'supervisor.address' | translate }} :</h5>
+    </div>
+
+    <!-- First Line -->
+    <ion-item>
+      <ion-input type="text" placeholder="{{ 'supervisor.firstLine' | translate }}*"
+                 formControlName="firstLine"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('firstLine')?.invalid && createSupervisorForm.get('firstLine')?.touched" class="error-message mx-3">
+      {{ 'supervisor.required.firstLine' | translate }}
+    </div>
+
+    <!-- Country -->
+    <ion-item>
+      <ion-input type="text" placeholder="{{ 'supervisor.country' | translate }}*"
+                 formControlName="country"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('country')?.invalid && createSupervisorForm.get('country')?.touched" class="error-message mx-3">
+      {{ 'supervisor.required.country' | translate }}
+    </div>
+
+    <!-- State -->
+    <ion-item>
+      <ion-input type="text" placeholder="{{ 'supervisor.state' | translate }}*"
+                 formControlName="state"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('state')?.invalid && createSupervisorForm.get('state')?.touched" class="error-message mx-3">
+      {{ 'supervisor.required.state' | translate }}
+    </div>
+
+    <!-- District -->
+    <ion-item>
+      <ion-input type="text" placeholder="{{ 'supervisor.district' | translate }}*"
+                 formControlName="dist"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('dist')?.invalid && createSupervisorForm.get('dist')?.touched" class="error-message mx-3">
+      {{ 'supervisor.required.district' | translate }}
+    </div>
+
+    <!-- Pincode -->
+    <ion-item>
+      <ion-input type="number" placeholder="{{ 'supervisor.pin' | translate }}*"
+                 formControlName="pin"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('pin')?.invalid && createSupervisorForm.get('pin')?.touched" class="error-message mx-3">
+      {{ 'supervisor.required.pin' | translate }}
+    </div>
+
+    <!-- Submit Button -->
+    <div class="ion-text-center ion-margin-top">
+      <ion-button expand="block" type="submit">
+        {{ 'supervisor.save' | translate }}
+        <ion-icon name="save-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>

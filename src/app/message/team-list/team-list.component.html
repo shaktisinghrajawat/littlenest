@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title slot="start">{{ 'MESSAGING.TITLE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="no-data-container" *ngIf="peopleList.length == 0">
+    <img src="../assets/no-data.svg" alt="{{ 'MESSAGING.NO_DATA_ALT' | translate }}" class="no-data-image" />
+    <p class="no-data-text">{{ 'MESSAGING.NO_CHATS' | translate }}</p>
+  </div>
+
+  <ion-list>
+    <ion-card *ngFor="let people of peopleList" class="message-card m-2" (click)="onClickList(people.id, $event)">
+      <ion-card-content>
+        <ion-item lines="none" color="none">
+
+          <ion-avatar slot="start" class="avatar">
+            <ng-container *ngIf="people.profilePic; else defaultAvatar">
+              <img [src]="people?.profilePic" alt="{{ 'MESSAGING.AVATAR_ALT' | translate }}" />
+            </ng-container>
+            <ng-template #defaultAvatar>
+              <ion-icon name="person-circle-outline" style="width: 100%; height: 100%;"></ion-icon>
+            </ng-template>
+          </ion-avatar>
+          
+          <ion-label>
+            <h2>{{ people?.firstName | titlecase }} {{ people?.middleName | titlecase }} {{ people?.lastName | titlecase }}</h2>
+            <p>{{ 'MESSAGING.TAP_TO_OPEN' | translate }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+</ion-content>

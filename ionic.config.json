@@ -1,0 +1,7 @@
+{
+  "name": "myfirstapp-ionic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

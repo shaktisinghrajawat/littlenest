@@ -1,0 +1,54 @@
+<ion-content fullscreen="true" class="ion-padding-bottom d-flex flex-row justify-content-center align-items-center">
+  <div>
+
+    <div class="image bg-light-subtle w-100 p-2">
+      <img src="../assets/avatar/little-nest-logo-2.png" alt="LittleNest"
+        style="width: 30%; height: 30%;  display: block; margin: 0 auto;" />
+      <div class="text-center text-black">
+        <span class="h2 fw-bold">{{ 'APP_NAME' | translate }}</span>
+        <p>{{ 'TAGLINE' | translate }}</p>
+      </div>
+    </div>
+
+
+    <div class="main-content p-4">
+
+      <div class="free-trail text-center mb-3">
+        <span>Welcome! Your 14-day free trial has begun.</span>
+      </div>
+
+      <app-step-1 [step1Form]="step1Form" [privacyPolicy]="privacyPolicy" [userAgreement]="userAgreement" *ngIf="currentIndex == 0"></app-step-1>
+      <app-step-2 [step2Form]="step2Form" [step1Form]="step1Form" *ngIf="currentIndex == 1"></app-step-2>
+
+      <div class="d-flex flex-row justify-content-center mt-2">
+        <ion-button (click)="back()" color="warning" *ngIf="currentIndex == 1">
+          <ion-icon name="arrow-back-circle-outline"></ion-icon>
+          &nbsp;{{ 'BACK' | translate }}
+        </ion-button>
+        <ion-button (click)="next()" *ngIf="currentIndex == 0">
+          {{ 'NEXT' | translate }}&nbsp;
+          <ion-icon name="arrow-forward-circle-outline"></ion-icon>
+        </ion-button>
+        <ion-button (click)="submitOwner()" [disabled]="isLoading" *ngIf="currentIndex == 1">
+          <ng-container *ngIf="!isLoading; else submitting">
+            {{ 'SUBMIT' | translate }}&nbsp;
+            <ion-icon name="save-outline"></ion-icon>
+          </ng-container>
+          <ng-template #submitting>
+            {{ 'SUBMITTING' | translate }}
+            <ion-spinner name="crescent" class="spinner"></ion-spinner>
+          </ng-template>
+        </ion-button>
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-footer>
+  <div class="text-center">
+    <span>Already have an account?</span>
+    <a class="fw-normal mx-2" href="#!">Login</a>
+  </div>
+</ion-footer>

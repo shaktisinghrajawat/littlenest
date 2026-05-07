@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="little-home/profile"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'SETTINGS.TITLE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <ion-list>
+    <ion-card class="settings-card m-2" *ngIf="hasPermission('add-supervisor')">
+      <ion-card-content>
+        <ion-item lines="none" color="none" button detail (click)="routerLink('add-supervisor-details')"
+          *ngIf="hasPermission('add-supervisor')">
+          <ion-avatar slot="start" class="clickable-icon">
+            <ion-icon name="person-add-outline"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ 'SETTINGS.ADD_SUPERVISOR.TITLE' | translate }}</h2>
+            <p>{{ 'SETTINGS.ADD_SUPERVISOR.DESCRIPTION' | translate }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="settings-card m-2" *ngIf="hasPermission('add-children')">
+      <ion-card-content>
+        <ion-item lines="none" color="none" button detail (click)="routerLink('add-children-details')"
+          *ngIf="hasPermission('add-children')">
+          <ion-avatar slot="start" class="clickable-icon">
+            <ion-icon name="people-outline"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ 'SETTINGS.ADD_CHILDREN.TITLE' | translate }}</h2>
+            <p>{{ 'SETTINGS.ADD_CHILDREN.DESCRIPTION' | translate }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+  </ion-list>
+
+</ion-content>

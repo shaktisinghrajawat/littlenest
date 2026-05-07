@@ -1,0 +1,70 @@
+<!-- notifiationDetail.page.html -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="Back"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Notification Details Card -->
+  <ion-card>
+    <ion-card-header>
+      <ion-item lines="none">
+        <ion-avatar slot="start">
+          <img [src]="data.imgSrc" [alt]="data.name">
+        </ion-avatar>
+        <ion-label>
+          <h2>{{ data.name }}</h2>
+          <time>{{ data.time }}</time>
+        </ion-label>
+      </ion-item>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-label>
+        <h2>{{ data?.title }}</h2>
+        <div class="mt-1">
+          <p>{{ data?.description }}</p>
+        </div>
+      </ion-label>
+    </ion-card-content>
+
+    <!-- Action buttons -->
+    <ion-row class="post-actions text-center">
+      <ion-col>
+        <!-- Like button with click event and dynamic color change -->
+        <ion-button fill="clear" color="primary" (click)="toggleLike(data)">
+          <ion-icon [name]="data.liked ? 'heart' : 'heart-outline'" [color]="data.liked ? 'danger' : ''">
+          </ion-icon>
+          <span>{{ data.likeCount }}</span>
+        </ion-button>
+      </ion-col>
+      <ion-col>
+        <ion-button fill="clear" color="primary">
+          <ion-icon name="chatbubble-outline"></ion-icon>
+          <span>12</span>
+        </ion-button>
+      </ion-col>
+    </ion-row>
+
+  </ion-card>
+
+  <!-- Comments List (Optional Section) -->
+  <ion-list *ngIf="data?.commentsList?.length > 0">
+    <ion-list-header>
+      <ion-title>Comments</ion-title>
+    </ion-list-header>
+
+    <ion-item *ngFor="let comment of data?.commentsList">
+      <ion-avatar slot="start">
+        <img [src]="comment?.avatar" [alt]="comment?.name">
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ comment?.name }}</h2>
+        <p>{{ comment?.text }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

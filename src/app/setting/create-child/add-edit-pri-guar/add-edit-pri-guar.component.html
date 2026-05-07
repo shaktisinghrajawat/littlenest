@@ -1,0 +1,132 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/setting"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'PRIMARY_GUARDIAN_FORM.PRIMARY_GUARDIAN_INFO' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="primaryGuardianForm">
+
+    <!-- Image and Name Section -->
+    <ion-item lines="none">
+      <ion-avatar slot="start" (click)="selectImageSource()" class="camera-icon-wrapper">
+        <ng-container *ngIf="!base64Image; else showImage">
+          <ion-icon name="camera-outline" size="large"></ion-icon>
+        </ng-container>
+        <ng-template #showImage>
+          <img [src]="base64Image | sanitize" alt="Guardian" />
+        </ng-template>
+      </ion-avatar>
+
+      <ion-label class="ion-text-wrap">
+        <ion-item>
+          <ion-input formControlName="firstName" type="text" [placeholder]="'PRIMARY_GUARDIAN_FORM.FIRST_NAME' | translate"></ion-input>
+        </ion-item>
+        <div *ngIf="primaryGuardianForm.get('firstName')?.invalid && primaryGuardianForm.get('firstName')?.touched"
+          class="text-danger mx-3" style="font-size: 16px;">
+          {{ 'PRIMARY_GUARDIAN_FORM.REGISTER_FIRST_NAME_REQUIRED' | translate }}
+        </div>
+
+        <ion-item>
+          <ion-input formControlName="lastName" type="text" [placeholder]="'PRIMARY_GUARDIAN_FORM.LAST_NAME' | translate"></ion-input>
+        </ion-item>
+        <div *ngIf="primaryGuardianForm.get('lastName')?.invalid && primaryGuardianForm.get('lastName')?.touched"
+          class="text-danger mx-3" style="font-size: 16px;">
+          {{ 'PRIMARY_GUARDIAN_FORM.REGISTER_LAST_NAME_REQUIRED' | translate }}
+        </div>
+      </ion-label>
+    </ion-item>
+
+    <!-- Middle Name -->
+    <ion-item>
+      <ion-input formControlName="middleName" type="text" [placeholder]="'PRIMARY_GUARDIAN_FORM.REGISTER_MIDDLE_NAME' | translate"></ion-input>
+    </ion-item>
+
+    <!-- Occupation -->
+    <ion-item>
+      <ion-input formControlName="occupation" type="text" [placeholder]="'PRIMARY_GUARDIAN_FORM.OCCUPATION' | translate"></ion-input>
+    </ion-item>
+
+    <!-- Email -->
+    <ion-item>
+      <ion-input formControlName="emailId" type="email" [placeholder]="'PRIMARY_GUARDIAN_FORM.REGISTER_EMAIL' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="primaryGuardianForm.get('emailId')?.invalid && primaryGuardianForm.get('emailId')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'PRIMARY_GUARDIAN_FORM.VALID_EMAIL_REQUIRED' | translate }}
+    </div>
+
+    <!-- Contact Number -->
+    <ion-item>
+      <ion-input formControlName="contactNo" type="tel" [placeholder]="'PRIMARY_GUARDIAN_FORM.REGISTER_CONTACT_NO' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="primaryGuardianForm.get('contactNo')?.invalid && primaryGuardianForm.get('contactNo')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'PRIMARY_GUARDIAN_FORM.CONTACT_NO_REQUIRED' | translate }}
+    </div>
+
+
+    <!-- Address Title -->
+    <!-- <div class="ion-padding-start ion-padding-top">
+      <h5>{{ 'PRIMARY_GUARDIAN_FORM.ADDRESS' | translate }} : -</h5>
+    </div>
+
+    <ion-item>
+      <ion-input formControlName="firstLine" type="text" [placeholder]="'PRIMARY_GUARDIAN_FORM.ADDRESS_FIRST_LINE' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="primaryGuardianForm.get('firstLine')?.invalid && primaryGuardianForm.get('firstLine')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'PRIMARY_GUARDIAN_FORM.FIRST_LINE_REQUIRED' | translate }}
+    </div>
+
+    <ion-item>
+      <ion-input formControlName="country" type="text" [placeholder]="'PRIMARY_GUARDIAN_FORM.COUNTRY' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="primaryGuardianForm.get('country')?.invalid && primaryGuardianForm.get('country')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'PRIMARY_GUARDIAN_FORM.COUNTRY_REQUIRED' | translate }}
+    </div>
+
+    <ion-item>
+      <ion-input formControlName="state" type="text" [placeholder]="'PRIMARY_GUARDIAN_FORM.STATE' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="primaryGuardianForm.get('state')?.invalid && primaryGuardianForm.get('state')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'PRIMARY_GUARDIAN_FORM.STATE_REQUIRED' | translate }}
+    </div>
+
+    <ion-item>
+      <ion-input formControlName="district" type="text" [placeholder]="'PRIMARY_GUARDIAN_FORM.DISTRICT' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="primaryGuardianForm.get('district')?.invalid && primaryGuardianForm.get('district')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'PRIMARY_GUARDIAN_FORM.DISTRICT_REQUIRED' | translate }}
+    </div>
+
+    <ion-item>
+      <ion-input formControlName="pin" type="text" [placeholder]="'PRIMARY_GUARDIAN_FORM.PINCODE' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="primaryGuardianForm.get('pin')?.invalid && primaryGuardianForm.get('pin')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'PRIMARY_GUARDIAN_FORM.PINCODE_REQUIRED' | translate }}
+    </div> -->
+
+    <!-- Submit Button -->
+    <div class="ion-margin-top">
+      <ion-button (click)="next()" class="w-100" [disabled]="isLoading">
+        <ng-container *ngIf="!isLoading; else processing">
+          {{ 'ADD_CHILDREN_DETAILS.NEXT' | translate }}&nbsp;
+          <ion-icon name="arrow-forward-circle-outline"></ion-icon>
+        </ng-container>
+        <ng-template #processing>
+          {{ 'ADD_CHILDREN_DETAILS.PROCESSING' | translate }}...
+          <ion-spinner name="crescent" class="spinner"></ion-spinner>
+        </ng-template>
+      </ion-button>
+    </div>
+    
+  </form>
+</ion-content>

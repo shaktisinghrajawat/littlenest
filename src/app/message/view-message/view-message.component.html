@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="little-home/message"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding-bottom">
+
+  <ion-refresher slot="fixed" (ionRefresh)="refreshMessages($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="message-container">
+
+    <div id="view-message">
+      <ion-list lines="none">
+        <div *ngFor="let message of messageList" class="chat-bubble"
+          [ngClass]="{'sent': message.isSent, 'received': !message.isSent}">
+
+          <!-- Chat Bubble -->
+          <div class="bubble">
+
+            <!-- IMAGE -->
+            <div *ngIf="message.image && isImage(message.filename)" class="media-container image">
+              <img [src]="'data:image/jpeg;base64,' + message.image | sanitize" />
+              <ion-spinner *ngIf="message.isSent && message.isLoading"></ion-spinner>
+            </div>
+
+            <!-- PDF -->
+            <div *ngIf="message.image && isPDF(message.filename)" class="media-container pdf">
+              <ion-icon name="document-text-outline" (click)="downloadChatPDF(message.image, message.filename)"
+                style="cursor: pointer;"></ion-icon>
+              <span>{{ message.filename }}</span>
+            </div>
+
+            <!-- TEXT -->
+            <div *ngIf="message.content" class="text-content">
+              {{ message?.content }}
+            </div>
+
+            <!-- TIME -->
+            <div class="timestamp">
+              {{ message?.timestamp | date:'shortTime' }}
+            </div>
+
+          </div>
+        </div>
+      </ion-list>
+    </div>
+
+  </div>
+
+</ion-content>
+
+
+<ion-footer>
+  <!-- File Preview Section ABOVE the Send Message Box -->
+  <div *ngIf="selectedFile" class="file-preview-container mx-2">
+    <div class="file-preview">
+      <img *ngIf="isImage(selectedFile.name)" [src]="filePreview" class="preview-image" />
+      <div *ngIf="!isImage(selectedFile.name)" class="preview-file">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <span>{{ selectedFile.name }}</span>
+      </div>
+      <ion-icon name="close-circle" class="close-icon" (click)="removeSelectedFile()"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Send Message Box -->
+  <ion-card id="send-message" class="m-2">
+    <ion-card-content>
+      <div class="d-flex flex-row justify-content-between align-items-center">
+        <div>
+          <ion-icon name="attach-outline" style="cursor: pointer;" slot="start" (click)="selectFile()"></ion-icon>
+          <input type="file" id="fileInput" hidden (change)="onFileSelected($event)"
+            accept="image/jpeg,image/png,image/jpg,application/pdf">
+
+          <textarea [(ngModel)]="content" type="text" [placeholder]="'MESSAGE_VIEW.PLACEHOLDER' | translate"
+            class="mx-2" rows="2"></textarea>
+        </div>
+        <ion-icon style="cursor: pointer;" (click)="sendMessage()" name="paper-plane-outline" slot="end"></ion-icon>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-footer>

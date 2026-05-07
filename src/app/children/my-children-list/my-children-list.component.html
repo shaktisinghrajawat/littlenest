@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'MY_CHILDREN.TITLE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="no-data-container" *ngIf="isAlertOpen || childrenListArray.length == 0">
+    <img src="../assets/no-data.svg" alt="No Data Available" class="no-data-image" />
+    <p class="no-data-text">{{ 'MY_CHILDREN.NO_CHILDREN' | translate }}</p>
+  </div>
+
+  <ion-list>
+    <ion-card *ngFor="let data of childrenListArray" class="child-card m-2" (click)="onClickList(data.id, $event)">
+      <ion-card-content>
+        <ion-item lines="none" color="none">
+          <ion-avatar slot="start" class="avatar">
+            <img *ngIf="data?.profilePic;else defaultAvatar" [src]="data?.profilePic | sanitize"
+              [alt]="data?.firstName">
+            <ng-template #defaultAvatar>
+              <img alt="Silhouette of a person's head" src="../assets/avatar/both avatar.webp" />
+            </ng-template>
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ data?.firstName | titlecase }} {{ data?.middleName | titlecase }} {{ data?.lastName | titlecase }}
+            </h2>
+            <p>{{ 'MY_CHILDREN.TAP_TO_VIEW' | translate }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+</ion-content>

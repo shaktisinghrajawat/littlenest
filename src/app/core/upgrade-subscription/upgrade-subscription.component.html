@@ -1,0 +1,83 @@
+<ion-content>
+  <div class="center-container">
+    <ion-card class="p-0 card-center">
+
+      <ion-card-header class="pt-4 text-center">
+        <h3>Confirm Your Payment</h3>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <p class="text-center">Provide your user details and proof of payment to complete the subscription.</p>
+
+        <form [formGroup]="paymentForm" class="mt-3">
+          <!-- Username -->
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" formControlName="username" class="form-control"
+              placeholder="Enter your username">
+            <div *ngIf="paymentForm.get('username')?.invalid && paymentForm.get('username')?.touched"
+              class="text-danger mt-1">
+              Username is required.
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" formControlName="password" class="form-control"
+              placeholder="Enter your password">
+            <div *ngIf="paymentForm.get('password')?.invalid && paymentForm.get('password')?.touched"
+              class="text-danger mt-1">
+              Password is required.
+            </div>
+          </div>
+
+          <!-- Contact Number -->
+          <div class="form-group">
+            <label for="contactNo">Contact Number</label>
+            <input type="text" id="contactNo" formControlName="contactNo" class="form-control"
+              placeholder="Enter your contact number">
+            <div *ngIf="paymentForm.get('contactNo')?.invalid && paymentForm.get('contactNo')?.touched"
+              class="text-danger mt-1">
+              Contact number is required.
+            </div>
+          </div>
+
+          <!-- Contact Number -->
+          <div class="form-group">
+            <label for="refrenceNo">Reference Number</label>
+            <input type="text" id="refrenceNo" formControlName="refrenceNo" class="form-control"
+              placeholder="Enter your refrence number">
+            <div *ngIf="paymentForm.get('refrenceNo')?.invalid && paymentForm.get('refrenceNo')?.touched"
+              class="text-danger mt-1">
+              Refrence number is required.
+            </div>
+          </div>
+
+          <!-- Proof of Payment -->
+          <div class="form-group">
+            <label for="proofOfPayment">Upload Proof of Payment -Optional</label>
+            <input type="file" id="proofOfPayment" class="form-control" (change)="onFileChange($event)">
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex justify-content-between mt-4">
+            <ion-button color="medium" (click)="goBack()">Back</ion-button>
+
+            <ion-button (click)="Proceed()" [disabled]="isLoading">
+              <ng-container *ngIf="!isLoading; else processing">
+                Proceed <ion-icon name="checkmark-done-outline" slot="end"></ion-icon>
+              </ng-container>
+              <ng-template #processing>
+                Processing...
+                <ion-spinner name="crescent"></ion-spinner>
+              </ng-template>
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+
+    </ion-card>
+  </div>
+</ion-content>

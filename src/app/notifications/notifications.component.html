@@ -1,0 +1,111 @@
+<ion-header>
+  <ion-toolbar>
+    <!-- <ion-buttons slot="start" aria-hidden="true">
+      <ion-back-button defaultHref="/little-home"></ion-back-button>
+    </ion-buttons> -->
+    <ion-title>{{ 'NOTIFICATIONS.TITLE' | translate }}</ion-title>
+    <!-- <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons> -->
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list class="notification-list">
+    <!-- Loop through notifications -->
+    <ion-card *ngFor="let notification of notifications" class="notification-card m-2"
+      [class.unread]="!notification.read" aria-hidden>
+      <ion-card-content>
+        <ion-item lines="none" color="none">
+          <ion-avatar slot="start" class="notification-icon">
+            <ion-icon [name]="getNotificationIcon(notification.type)+'-'+'outline'"></ion-icon>
+          </ion-avatar>
+
+          <ion-label>
+            <div class="d-flex flex-row justify-content-between align-items-center mb-2">
+              <h2>{{ notification.title | titlecase }}
+                <span *ngIf="notification.type === 'report'">{{notification.createDate | date:'short'}}</span>
+                <span *ngIf="notification.type === 'message'">From {{notification.content?.senderFirstname | titlecase}}
+                  {{notification.content?.senderLastname | titlecase}}</span>
+              </h2>
+              <ion-badge color="medium" *ngIf="notification.type === 'post' && isNew(notification.createDate)">
+                {{ 'NOTIFICATIONS.NEW' | translate }} {{notification.type |titlecase}}
+              </ion-badge>
+              <ion-badge class="bg-secondary"
+                *ngIf="notification.type === 'attendance' && isNew(notification.createDate) && notification.content?.status === 'checkIn'">
+                {{ 'NOTIFICATIONS.CHECK_IN' | translate }}
+              </ion-badge>
+              <ion-badge color="medium"
+                *ngIf="notification.type === 'attendance' && isNew(notification.createDate) && notification.content?.status === 'checkOut'">
+                {{ 'NOTIFICATIONS.CHECK_OUT' | translate }}
+              </ion-badge>
+              <ion-badge color="light"
+                *ngIf="notification.type === 'New Child Added' && isNew(notification.createDate)">
+                {{ 'NOTIFICATIONS.NEW' | translate }}
+              </ion-badge>
+            </div>
+
+            <!-- Notification Content -->
+            <p *ngIf="notification.type === 'New Child Added'">
+              <strong>{{ 'NOTIFICATIONS.CHILD' | translate }}:</strong> {{ notification.content?.firstName | titlecase}}
+              {{ notification.content?.lastName | titlecase}}
+            </p>
+            <p *ngIf="notification.type === 'report' && notification.content">
+              <strong>{{ 'NOTIFICATIONS.SUPERVISOR' | translate }} :</strong> {{
+              notification.content.supervisor_firstName | titlecase }}
+              {{ notification.content.supervisor_lastName | titlecase }}
+              <br />
+              <strong>{{ 'NOTIFICATIONS.CHILD' | translate }} :</strong> {{ notification.content.child_firstName |
+              titlecase }}
+              {{ notification.content.child_lastname | titlecase }}
+            </p>
+
+            <ng-container *ngIf="notification.type === 'post' && notification.content?.description">
+              <p>
+                {{
+                expandedDescriptions[notification.id]
+                ? notification.content.description
+                : (notification.content.description | slice:0:textLength) + (notification.content.description.length >
+                textLength ?
+                '...' : '')
+                }}
+                <a *ngIf="notification.content.description.length > textLength"
+                  (click)="toggleDescription(notification.id)" class="text-primary" style="text-decoration: none;">{{
+                  expandedDescriptions[notification.id] ? ('NOTIFICATIONS.SHOW_LESS' |
+                  translate) : ('NOTIFICATIONS.SHOW_MORE' | translate) }}
+                </a>
+              </p>
+            </ng-container>
+
+            <p *ngIf="notification.type === 'message' && notification.content">
+              {{notification.content?.msgContent}}
+            </p>
+
+            <p class="notification-time mt-3">
+              {{ getDisplayDate(notification.createDate) }}
+            </p>
+
+          </ion-label>
+
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <div class="no-data-container" *ngIf="notifications.length == 0">
+    <img src="../assets/no-data.svg" alt="No Data Available" class="no-data-image" />
+    <p class="no-data-text">{{ 'NOTIFICATIONS.NO_NOTIFICATIONS' | translate }}</p>
+  </div>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)" *ngIf="totalElements > 10">
+    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Loading more..."></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>

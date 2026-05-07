@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="post/my-post"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'ADD_POST.TITLE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+  <form [formGroup]="addPostForm" (ngSubmit)="onPost()" class="p-3">
+    
+    <div class="form-group">
+      <label>{{ 'ADD_POST.SELECT_IMAGE' | translate }}</label>
+      <div class="image-upload-container" (click)="selectImageSource()">
+        <!-- Add Icon and Preview Area -->
+        <div class="image-preview" *ngIf="base64Image">
+          <img [src]="base64Image" alt="Selected Image" />
+        </div>
+        <div *ngIf="!base64Image" class="add-icon-container">
+          <ion-icon name="add-outline" class="add-icon"></ion-icon>
+          <p>{{ 'ADD_POST.SELECT_IMAGE' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>{{ 'ADD_POST.POST_TITLE' | translate }}</label>
+      <input type="text" id="title" class="form-control" formControlName="title" >
+    </div>
+
+    <div class="form-group">
+      <label>{{ 'ADD_POST.DESCRIPTION' | translate }}</label>
+      <textarea class="form-control" formControlName="desc" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <ion-button (click)="onPost()" [disabled]="isLoading">
+        <ng-container *ngIf="!isLoading; else posting">
+          {{ 'ADD_POST.POST' | translate }} &nbsp;
+          <ion-icon name="send-outline"></ion-icon>
+        </ng-container>
+        <ng-template #posting>
+          {{ 'ADD_POST.POSTING' | translate }}
+          <ion-spinner name="crescent"></ion-spinner>
+        </ng-template>
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

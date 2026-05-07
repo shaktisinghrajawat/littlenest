@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start" class="p-0">
+      <ion-back-button defaultHref="little-home/profile"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'REPORTS' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="no-data-container" *ngIf="isAlertOpen || childrenListArray.length == 0">
+    <img src="../assets/no-data.svg" alt="No Data Available" class="no-data-image" />
+    <p class="no-data-text">{{ 'NO_REPORTS' | translate }}</p>
+  </div>
+
+  <!-- Info Message at the Top -->
+  <ion-card class="info-card m-2" *ngIf="childrenListArray.length">
+    <ion-item lines="none" color="none">
+      <ion-icon name="information-circle-outline" color="primary"></ion-icon>
+      <ion-label>
+        <p class="mx-2">{{ 'CLICK_TO_DOWNLOAD' | translate }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-card>
+
+  <ion-list>
+    <ion-card *ngFor="let data of childrenListArray" class="child-card m-2">
+      <ion-card-content>
+        <ion-item lines="none" color="none">
+
+          <ion-avatar *ngIf="data?.profilePic" slot="start" class="avatar" (click)="onClickList(data.id, $event)">
+            <img [src]="data?.profilePic | sanitize" [alt]="data?.firstName">
+          </ion-avatar>
+          <ion-avatar *ngIf="!data?.profilePic" slot="start" class="avatar">
+            <img alt="Silhouette of a person's head" src="../assets/avatar/both avatar.webp" />
+          </ion-avatar>
+
+          <ion-label>
+            <h2 (click)="onClickList(data.id, $event)">
+              {{ data?.firstName | titlecase }} {{ data?.middleName | titlecase }} {{ data?.lastName | titlecase }}
+            </h2>
+          </ion-label>
+
+          <ion-buttons slot="end">
+            <ion-button *ngIf="hasPermission('add-report')" (click)="onClickAddReport(data?.id)">
+              <ion-icon name="duplicate-outline"></ion-icon>
+            </ion-button>
+            <ion-button *ngIf="hasPermission('view-report')" (click)="onClickViewReport(data?.id)">
+              <ion-icon name="eye-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+</ion-content>

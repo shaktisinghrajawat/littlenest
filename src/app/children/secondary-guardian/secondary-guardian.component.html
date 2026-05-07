@@ -1,0 +1,53 @@
+
+<!-- Guardian Profile Section -->
+<ion-item>
+  <ion-avatar slot="start" *ngIf="parentProfile?.profilePic">
+    <img [src]="parentProfile?.profilePic |sanitize" alt="Guardian Image" />
+  </ion-avatar>
+  <ion-avatar slot="start" *ngIf="!parentProfile?.profilePic">
+    <ion-icon name="person-circle-outline" style="width: 100%; height: 100%;"></ion-icon>
+  </ion-avatar>
+  <ion-label>
+    <h2>{{parentProfile?.firstName | titlecase}} {{parentProfile?.middleName | titlecase}} {{parentProfile?.lastName |
+      titlecase}}</h2>
+    <p>Relation: {{parentProfile?.relation | titlecase}}</p>
+    <p *ngIf="parentProfile?.occupation">Occupation: {{parentProfile?.occupation | titlecase}}</p>
+  </ion-label>
+</ion-item>
+
+<!-- Date of Birth -->
+<ion-item *ngIf="parentProfile?.dob">
+  <ion-label>
+    <h3>Date of Birth</h3>
+    <p>{{parentProfile?.dob | date:'longDate'}}</p>
+  </ion-label>
+</ion-item>
+
+<!-- Contact Information -->
+<ion-item>
+  <ion-label>
+    <h3>Contact Information</h3>
+    <div class="d-flex flex-row justify-content-start align-items-center">
+      <p>Phone: {{parentProfile?.contactNo}}</p>
+      <ion-icon name="information-circle-outline" class="mx-2"></ion-icon>
+    </div>
+    <div class="d-flex flex-row justify-content-start align-items-center">
+      <p>Email: {{parentProfile?.emailId}} </p>
+      <ion-icon name="checkmark-done-outline" class="text-success mx-2" ></ion-icon>
+    </div>
+  </ion-label>
+</ion-item>
+
+<!-- Address Section -->
+<ion-item *ngIf="parentProfile?.address?.firstLine">
+  <ion-label>
+    <h3>Address</h3>
+    <p>
+      {{parentProfile?.address?.firstLine | titlecase}},
+      {{parentProfile?.address?.secondLine ? parentProfile?.address?.secondLine + ', ' : '' | titlecase}}
+      {{parentProfile?.address?.dist | titlecase}},
+      {{parentProfile?.address?.state | titlecase}},
+      {{parentProfile?.address?.country |titlecase}} - {{parentProfile?.address?.pin}}
+    </p>
+  </ion-label>
+</ion-item>

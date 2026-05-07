@@ -1,0 +1,43 @@
+ion-buttons {
+    padding: 15px 0;
+
+    ion-icon {
+        font-size: 1.5rem;
+        color: #3880ff;
+    }
+}
+
+p {
+    font-size: 12px;
+    color: var(--ion-text-color);
+}
+
+ion-card {
+
+    .avatar {
+        // border: 2px solid #3880ff;
+        border-radius: 50%;
+        overflow: hidden;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+    }
+
+    ion-label h2 {
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+}
+
+.card-content-ios,.card-content-md {
+    -webkit-padding-start: 0;
+    padding-inline-start: 2px;
+    -webkit-padding-end: 0;
+    padding-inline-end: 2px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: 1rem;
+    line-height: 1.4;
+}

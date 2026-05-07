@@ -1,0 +1,8 @@
+<plugin id="cordova-plugin-file-opener2-custom" version="1.0.0"
+    xmlns="http://apache.org/cordova/ns/plugins/1.0"
+    xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>FileOpener2</name>
+    <platform name="ios">
+        <source-file src="src/ios/FileOpener2.m" />
+    </platform>
+</plugin>

@@ -1,0 +1,57 @@
+.profile-tab-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .profile-avatar {
+        --size: 28px;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* Ensures the image scales properly */
+    }
+}
+
+/* Add border to profile avatar when profile tab is selected */
+ion-tab-button.tab-selected .profile-avatar {
+    border: 3px solid var(--ion-color-primary); /* Adjust color to match theme */
+}
+
+
+ion-tab-bar {
+    ion-icon {
+        font-size: 1.5rem;
+        font-weight: bold;
+        /* Make the icons bold */
+    }
+
+    ion-tab-button {
+        --color-selected: var(--ion-color-primary);
+        /* Ensure the selected icon is highlighted */
+        --color: var(--ion-color-dark);
+        /* Color for unselected icons */
+    }
+}
+
+.notification-button {
+  position: relative;
+}
+
+.dot-indicator {
+  position: absolute;
+  top: 15px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--ion-color-danger);
+  border-radius: 50%;
+  z-index: 10;
+  pointer-events: none;
+}

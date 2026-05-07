@@ -1,0 +1,61 @@
+<div class="attendance-header d-flex flex-row justify-content-between align-items-center mb-3 mx-2">
+
+  <!-- Present Children Count -->
+  <div class="present-children d-flex flex-column align-items-center">
+    <span class="header-label">{{ 'PRESENT_CHILDREN' | translate }}</span>
+    <span class="header-value fw-bold">{{ presentAttendanceArray.length }}</span>
+  </div>
+
+  <!-- Date Selection -->
+  <div class="date-container">
+    <span class="header-label">{{ 'DATE' | translate }}</span>
+    <input (change)="onChangeDate($event)" type="date" class="form-control date-input w-100" id="selectDate"
+      [value]="date | date:'yyyy-MM-dd'" [max]="maxDate" />
+  </div>
+
+</div>
+
+<div class="no-data-container" *ngIf="isAlertOpen || presentAttendanceArray.length == 0">
+  <img src="../assets/no-data.svg" alt="No Data Available" class="no-data-image" />
+  <p class="no-data-text">{{ 'NO_ATTENDANCE' | translate }}</p>
+</div>
+
+<ion-list *ngIf="!isAlertOpen">
+  <ion-card *ngFor="let data of presentAttendanceArray" class="attendance-card m-2">
+    <ion-card-content>
+      <ion-item lines="none" color="none">
+        <ion-avatar slot="start" class="avatar">
+          <img *ngIf="data?.profilePic; else defaultAvatar" [src]="data?.profilePic" [alt]="data?.firstName">
+          <ng-template #defaultAvatar>
+            <img alt="Silhouette of a person's head" src="../assets/avatar/both avatar.webp" />
+          </ng-template>
+        </ion-avatar>
+  
+        <ion-label>
+          <h2>{{ data?.firstName | titlecase }} {{ data?.middleName | titlecase }} {{ data?.lastName | titlecase }}</h2>
+        </ion-label>
+  
+        <ng-container *ngIf="data?.checkInStatus; else checkedOut">
+          <ng-container *ngIf="LOGGED_IN_USER.role === 'supervisor' || LOGGED_IN_USER.role === 'owner'; else presentText">
+            <ion-avatar (click)="checkOutTime(data)" slot="end" class="check-out-icon">
+              <ion-icon name="log-out-outline" color="secondary"></ion-icon>
+            </ion-avatar>
+          </ng-container>
+        </ng-container>
+        
+        <ng-template #presentText>
+          <ion-text color="success" slot="end" class="status-text">
+            {{ 'PRESENT' | translate }}
+          </ion-text>
+        </ng-template>
+        
+        <ng-template #checkedOut>
+          <ion-text color="danger" slot="end" class="status-text">
+            {{ 'CHECK_OUT' | translate }}
+          </ion-text>
+        </ng-template>
+  
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+</ion-list>

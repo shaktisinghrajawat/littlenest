@@ -1,0 +1,151 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/setting/add-children-details/secondary-guardian-info"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      {{ 'ADD_CHILDREN_DETAILS.TITLE' | translate }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="addMore()" [disabled]="formArray.length >= 3">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <form [formGroup]="createChildForm">
+    <ng-container formArrayName="children">
+
+      <div *ngFor="let child of formArray.controls; let i = index" [formGroupName]="i" class="child-section">
+
+        <!-- Section Title -->
+        <div class="child-header d-flex justify-content-between align-items-center ion-padding-start">
+          <h6 class="mb-0">Child {{ i + 1 }}</h6>
+          <ion-button fill="clear" color="danger" (click)="removeChild(i)" *ngIf="formArray.length > 1">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+        <!-- Image and Name Section -->
+        <ion-item lines="none">
+          <ion-avatar slot="start" (click)="openImagePicker(i)" class="camera-icon-wrapper">
+            <ng-container *ngIf="!base64Images[i]; else showImage">
+              <ion-icon name="camera-outline" size="large"></ion-icon>
+            </ng-container>
+            <ng-template #showImage>
+              <img [src]="base64Images[i] | sanitize" alt="Child" />
+            </ng-template>
+          </ion-avatar>
+
+          <ion-label class="ion-text-wrap">
+            <ion-item>
+              <ion-input type="text" formControlName="firstName"
+                [placeholder]="'CHILD_FORM.FIRST_NAME_PLACEHOLDER' | translate"></ion-input>
+            </ion-item>
+            <div *ngIf="child.get('firstName')?.invalid && child.get('firstName')?.touched" class="text-danger mx-3"
+              style="font-size: 16px;">
+              {{ 'CHILD_FORM.FIRST_NAME_REQUIRED' | translate }}
+            </div>
+
+            <ion-item>
+              <ion-input type="text" formControlName="lastName"
+                [placeholder]="'CHILD_FORM.LAST_NAME_PLACEHOLDER' | translate"></ion-input>
+            </ion-item>
+            <div *ngIf="child.get('lastName')?.invalid && child.get('lastName')?.touched" class="text-danger mx-3"
+              style="font-size: 16px;">
+              {{ 'CHILD_FORM.LAST_NAME_REQUIRED' | translate }}
+            </div>
+          </ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-input type="text" formControlName="middleName"
+            [placeholder]="'CHILD_FORM.MIDDLE_NAME_PLACEHOLDER' | translate"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input type="date" formControlName="dob"
+            [placeholder]="'CHILD_FORM.DOB_PLACEHOLDER' | translate"></ion-input>
+        </ion-item>
+        <div *ngIf="child.get('dob')?.invalid && child.get('dob')?.touched" class="text-danger mx-3"
+          style="font-size: 16px;">
+          {{ 'CHILD_FORM.DOB_REQUIRED' | translate }}
+        </div>
+
+        <!-- Other Permissions Title -->
+        <div class="section-title ion-padding-start">
+          <h5>{{ 'CHILD_FORM.OTHER_PERMISSIONS' | translate }}</h5>
+        </div>
+
+        <!-- Allergy -->
+        <ion-item style="margin-bottom: 15px;">
+          <ion-checkbox slot="start" formControlName="allergy"></ion-checkbox>
+          <ion-label>{{ 'CHILD_FORM.ALLERGY' | translate }}</ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="child.get('allergy')?.value" style="margin-bottom: 15px;">
+          <ion-input type="text" formControlName="allergyDesc"
+            [placeholder]="'CHILD_FORM.ALLERGY_DESC_PLACEHOLDER' | translate"></ion-input>
+        </ion-item>
+
+        <!-- Photo Allowed -->
+        <ion-item style="margin-bottom: 15px;">
+          <ion-checkbox slot="start" formControlName="photoAllowed"></ion-checkbox>
+          <ion-label>{{ 'CHILD_FORM.PHOTO_ALLOWED' | translate }}</ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="child.get('photoAllowed')?.value" style="margin-bottom: 15px;">
+          <ion-input type="text" formControlName="photoDesc"
+            [placeholder]="'CHILD_FORM.PHOTO_DESC_PLACEHOLDER' | translate"></ion-input>
+        </ion-item>
+
+        <!-- Food Allergy -->
+        <ion-item style="margin-bottom: 15px;">
+          <ion-checkbox slot="start" formControlName="foodAllergy"></ion-checkbox>
+          <ion-label>{{ 'CHILD_FORM.FOOD_ALLERGY' | translate }}</ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="child.get('foodAllergy')?.value" style="margin-bottom: 15px;">
+          <ion-input type="text" formControlName="foodDesc"
+            [placeholder]="'CHILD_FORM.FOOD_DESC_PLACEHOLDER' | translate"></ion-input>
+        </ion-item>
+
+        <!-- Other Permission -->
+        <ion-item style="margin-bottom: 15px;">
+          <ion-checkbox slot="start" formControlName="otherPermission"></ion-checkbox>
+          <ion-label>{{ 'CHILD_FORM.OTHER_PERMISSION' | translate }}</ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="child.get('otherPermission')?.value" style="margin-bottom: 15px;">
+          <ion-input type="text" formControlName="otherPermissionDesc"
+            [placeholder]="'CHILD_FORM.OTHER_PERMISSION_DESC_PLACEHOLDER' | translate"></ion-input>
+        </ion-item>
+
+      </div> <!-- End child-section -->
+
+    </ng-container>
+  </form>
+
+  <div class="ion-margin-top text-center w-100">
+    <ion-button color="medium" (click)="back()">
+      <ion-icon name="arrow-back-circle-outline"></ion-icon>
+      &nbsp;{{ 'ADD_CHILDREN_DETAILS.BACK' | translate }}
+    </ion-button>
+
+    <ion-button (click)="submit()" [disabled]="isSubmitting">
+      <ng-container *ngIf="!isSubmitting; else submitting">
+        {{ 'ADD_CHILDREN_DETAILS.SUBMIT' | translate }}&nbsp;
+        <ion-icon name="save-outline"></ion-icon>
+      </ng-container>
+      <ng-template #submitting>
+        {{ 'ADD_CHILDREN_DETAILS.SUBMITTING' | translate }}...
+        <ion-spinner name="crescent" class="spinner"></ion-spinner>
+      </ng-template>
+    </ion-button>
+  </div>
+
+</ion-content>

@@ -1,0 +1,176 @@
+<ion-header>
+  <ion-toolbar>
+    <!-- Organization Name -->
+    <ion-button fill="clear" slot="start" style="margin: 0;">
+      {{ LOGGED_IN_USER?.orgName | titlecase }}
+    </ion-button>
+
+    <!-- Icons -->
+    <ion-buttons slot="end">
+      <!-- <ion-button routerLink="/notifications" routerDirection="forward" class="notification-button" aria-hidden="true">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <span class="dot-indicator"></span>
+      </ion-button> -->
+
+      <ion-button *ngIf="hasPermission('add-post')" routerLink="/post" routerDirection="forward" aria-hidden="true">
+        <!-- <ion-icon name="add-outline" size="large"></ion-icon> -->
+        <i class="bi bi-plus-square fs-4"></i>
+      </ion-button>
+
+      <!-- <ion-button *ngIf="hasPermission('view-setting')" routerLink="/setting" routerDirection="forward"
+        aria-hidden="true">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button> -->
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding-bottom" scrollY="true">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Today's Attendance -->
+  <ion-card *ngIf="todayAttendances.length > 0" class="checkin-checkout-card mb-4 m-2">
+    <ion-card-header color="light">
+      <ion-card-subtitle>{{ 'TODAYS_ATTENDANCE' | translate }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list>
+        <ng-container *ngFor="let data of todayAttendances">
+          <ion-item>
+            <ion-avatar slot="start">
+              <ion-icon name="person-circle-outline" size="large"></ion-icon>
+            </ion-avatar>
+            <ion-label>
+              <h2>{{ data?.firstName | titlecase }} {{ data?.middleName | titlecase }} {{ data?.lastName | titlecase }}
+              </h2>
+              <p class="text-success">
+                <ion-icon name="log-in-outline" color="success"></ion-icon>
+                {{ 'CHECK_IN' | translate }}: {{ data?.checkInTime | date: 'shortTime' }}
+              </p>
+            </ion-label>
+          </ion-item>
+
+          <ion-item *ngIf="!data?.checkInStatus">
+            <ion-avatar slot="start">
+              <ion-icon name="person-circle-outline" size="large"></ion-icon>
+            </ion-avatar>
+            <ion-label>
+              <h2>{{ data?.firstName | titlecase }} {{ data?.middleName | titlecase }} {{ data?.lastName | titlecase }}
+              </h2>
+              <p class="text-danger">
+                <ion-icon name="log-out-outline" color="danger"></ion-icon>
+                {{ 'CHECK_OUT' | translate }}: {{ data?.checkOutTime | date: 'shortTime' }}
+              </p>
+            </ion-label>
+          </ion-item>
+        </ng-container>
+      </ion-list>
+    </ion-card-content>
+
+  </ion-card>
+
+  <!-- Reports -->
+  <ng-container *ngFor="let child of todaysReports">
+    <ion-card *ngIf="hasNapReports(child.reports)" class="mb-4 nap-card m-2">
+      <ion-card-header color="light">
+        <ion-card-subtitle>{{ 'NAP_REPORTS' | translate }} - {{ child.childName | titlecase }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div *ngFor="let report of child.reports" class="mt-2 d-flex flex-row justify-content-start align-items-center">
+          <ion-icon name="bed-outline" class="reports-icon nap-icon" style="font-size: 24px;"></ion-icon>
+          <span *ngIf="report.napHours || report.napMinutes" class="mx-2">
+            {{ 'NAP' | translate }} : {{ report.napHours || 0 }} {{ 'HOURS' | translate }} {{ report.napMinutes || 0 }}
+            {{ 'MINUTES' | translate }}
+          </span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+
+  <!-- No Feeds Available -->
+  <div class="no-data-container" *ngIf="posts.length == 0">
+    <img src="../assets/no-data.svg" alt="No Data Available" class="no-data-image" />
+    <p class="no-data-text">{{ 'NO_FEEDS_AVAILABLE' | translate }}</p>
+  </div>
+
+  <!-- Feeds Section -->
+  <div class="mx-3 mt-3" *ngIf="posts.length">
+    <h3>{{ 'FEEDS' | translate }}</h3>
+  </div>
+
+  <ion-list>
+    <ion-card *ngFor="let post of posts" class="m-2" aria-hidden="false">
+      <ion-card-header class="mb-2">
+        <ion-item lines="none" color="light">
+          <ion-avatar slot="start" *ngIf="post?.postedByPic">
+            <img [src]="post?.postedByPic |sanitize" loading="lazy" [alt]="post?.firstName">
+          </ion-avatar>
+          <ion-avatar slot="start" *ngIf="!post?.postedByPic" class="user-avatar">
+            <ion-icon name="person-circle-outline" style="width: 100%; height: 100%;"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <ion-text>{{ post?.firstName |titlecase}} {{ post?.middleName |titlecase}} {{ post?.lastName
+              |titlecase}}</ion-text>
+            <p>{{ post?.date |date}}</p>
+          </ion-label>
+        </ion-item>
+      </ion-card-header>
+
+      <ion-card-content>
+        <img *ngIf="post?.image" loading="lazy" [src]="'data:image/jpeg;base64,' + post?.image |sanitize"
+          alt="Post image" class="mb-3 rounded post-image" (click)="enhanceAndOpenImage(post?.image)" />
+
+        <p *ngIf="post?.description?.length <= DESC_LENGTH">
+          {{ post?.description }}
+        </p>
+
+        <p *ngIf="post?.description?.length > DESC_LENGTH && !isExpanded(post?.id)">
+          {{ post?.description | slice:0:45 }}...
+          <ion-button fill="clear" size="small" (click)="toggleDescription(post?.id)">
+            More
+          </ion-button>
+        </p>
+
+        <p *ngIf="post?.description?.length > DESC_LENGTH && isExpanded(post?.id)">
+          {{ post?.description }}
+          <ion-button fill="clear" size="small" (click)="toggleDescription(post?.id)">
+            Less
+          </ion-button>
+        </p>
+
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)" *ngIf="totalElements > 10">
+    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Loading more..."></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>
+
+<ion-modal 
+  [isOpen]="isImageModalOpen" 
+  (didDismiss)="closeImageModal()" 
+  [breakpoints]="[0,0.6, 0.8, 1]" 
+  [initialBreakpoint]="0.6" 
+  handle="true">
+  
+  <ng-template>
+    <ion-content fullscreen>
+      <ion-toolbar>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeImageModal()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+      <div class="image-modal-wrapper">
+        <img [src]="selectedImage" class="full-image" alt="Full Image" />
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

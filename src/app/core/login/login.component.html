@@ -1,0 +1,113 @@
+<ion-content fullscreen="true" class="ion-padding-bottom d-flex flex-row justify-content-center align-items-center">
+  <div>
+
+    <div class="image bg-light-subtle w-100 p-2">
+      <img src="../assets/avatar/little-nest-logo-2.png" alt="LittleNest"
+        style="width: 50%; height: 50%;  display: block; margin: 0 auto;" />
+      <div class="text-center text-black">
+        <span class="h2 fw-bold">{{ 'APP_NAME' | translate }}</span>
+        <p>{{ 'TAGLINE' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="logincard p-4 mt-3">
+      <form [formGroup]="loginForm">
+
+        <!-- Username -->
+        <ion-item>
+          <ion-input [lang]="lang" type="text" formControlName="userName" [placeholder]="'USERNAME' | translate">
+          </ion-input>
+          <ion-icon slot="end" name="help-circle-outline" (click)="forgotUserName($event)">
+          </ion-icon>
+        </ion-item>
+        <div *ngIf="loginForm.get('userName')?.invalid && loginForm.get('userName')?.touched"
+          class="error-message mx-3">
+          {{ 'USERNAME_ERROR' | translate }}
+        </div>
+
+        <!-- Password -->
+        <ion-item>
+          <ion-input [lang]="lang" [type]="showPassword ? 'text' : 'password'" formControlName="password"
+            [placeholder]="'PASSWORD' | translate">
+          </ion-input>
+          <ion-icon slot="end" [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"
+            (click)="togglePasswordVisibility()">
+          </ion-icon>
+        </ion-item>
+        <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+          class="error-message mx-3">
+          {{ 'PASSWORD_ERROR' | translate }}
+        </div>
+
+        <!-- Login Button -->
+        <div class="ion-text-center ion-margin-top">
+          <ion-button expand="block" (click)="login()">
+            {{ 'LOGIN' | translate }}
+          </ion-button>
+        </div>
+
+        <!-- Forgot Password -->
+        <div class="ion-text-center ion-margin-top">
+          <a (click)="forgotPassword($event,'forgot-password')" class="fw-normal" href="#">
+            {{ 'FORGOT_PASSWORD' | translate }}?
+          </a>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</ion-content>
+
+<div *ngIf="showTermsCard" class="terms-overlay d-flex justify-content-center align-items-center">
+  <div class="card terms-card shadow-lg">
+    <div class="card-header text-center bg-white border-bottom">
+      <h5 class="mb-0">Privacy Policy and User Agreement</h5>
+    </div>
+
+    <!-- Scrollable content area -->
+    <div class="card-body flex-grow-1 overflow-auto">
+      <div class="mb-3">
+        <ion-item class="p-0" lines="none">
+          <ion-checkbox slot="start" id="terms" [(ngModel)]="acceptedTerms"></ion-checkbox>
+          <ion-label for="terms" class="ion-text-wrap">
+            I accept the Privacy Policy and User Agreement
+          </ion-label>
+        </ion-item>
+      </div>
+
+      <ion-segment value="privacy" class="mb-3" color="medium">
+        <ion-segment-button value="privacy" content-id="privacy">
+          <ion-label>Privacy Policy</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="user" content-id="user">
+          <ion-label>User Agreement</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <ion-segment-view class="ion-paddings">
+        <ion-segment-content id="privacy">
+          <div [innerHTML]="privacyPolicy?.content"></div>
+        </ion-segment-content>
+        <ion-segment-content id="user">
+          <div [innerHTML]="userAgreement?.content"></div>
+        </ion-segment-content>
+      </ion-segment-view>
+    </div>
+
+    <!-- Footer buttons -->
+    <div class="card-footer bg-white d-flex justify-content-end gap-2 border-top">
+      <button class="btn btn-secondary" (click)="dismissTerms()">Cancel</button>
+      <button class="btn btn-primary" [disabled]="!acceptedTerms" (click)="confirmTerms()">Continue</button>
+    </div>
+  </div>
+</div>
+
+
+<ion-footer>
+  <!-- Language Switcher -->
+  <div class="text-center">
+    <span>Don`t have an account?</span>
+    <a (click)="register($event)" class="fw-normal mx-2" href="#!">Register</a>
+  </div>
+</ion-footer>

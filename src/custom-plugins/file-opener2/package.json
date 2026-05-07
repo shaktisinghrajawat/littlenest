@@ -1,0 +1,10 @@
+{
+    "name": "cordova-plugin-file-opener2-custom",
+    "version": "1.0.0",
+    "description": "Custom file opener plugin",
+    "cordova": {
+      "id": "cordova-plugin-file-opener2-custom",
+      "platforms": ["ios"]
+    }
+  }
+  

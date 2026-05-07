@@ -1,0 +1,127 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/setting"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'ADD_SUPERVISOR.TITLE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="createSupervisorForm" (ngSubmit)="onSubmit()">
+
+    <!-- Image and Name Section -->
+    <ion-item lines="none">
+      <ion-avatar slot="start" (click)="selectImageSource()" class="camera-icon-wrapper">
+        <ng-container *ngIf="!base64Image; else showImage">
+          <ion-icon name="camera-outline" size="large"></ion-icon>
+        </ng-container>
+        <ng-template #showImage>
+          <img [src]="base64Image | sanitize" alt="Supervisor" />
+        </ng-template>
+      </ion-avatar>
+
+      <ion-label class="ion-text-wrap">
+        <ion-item>
+          <ion-input formControlName="firstName" type="text" [placeholder]="'ADD_SUPERVISOR.FIRST_NAME.LABEL' | translate"></ion-input>
+        </ion-item>
+        <div *ngIf="createSupervisorForm.get('firstName')?.invalid && createSupervisorForm.get('firstName')?.touched"
+          class="text-danger mx-3" style="font-size: 16px;">
+          {{ 'ADD_SUPERVISOR.FIRST_NAME.ERROR' | translate }}
+        </div>
+
+        <ion-item>
+          <ion-input formControlName="lastName" type="text" [placeholder]="'ADD_SUPERVISOR.LAST_NAME.LABEL' | translate"></ion-input>
+        </ion-item>
+        <div *ngIf="createSupervisorForm.get('lastName')?.invalid && createSupervisorForm.get('lastName')?.touched"
+          class="text-danger mx-3" style="font-size: 16px;">
+          {{ 'ADD_SUPERVISOR.LAST_NAME.ERROR' | translate }}
+        </div>
+      </ion-label>
+    </ion-item>
+
+    <!-- Middle Name -->
+    <ion-item>
+      <ion-input formControlName="middleName" type="text" [placeholder]="'ADD_SUPERVISOR.MIDDLE_NAME.LABEL' | translate"></ion-input>
+    </ion-item>
+
+    <!-- Email -->
+    <ion-item>
+      <ion-input formControlName="emailId" type="email" [placeholder]="'ADD_SUPERVISOR.EMAIL.LABEL' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('emailId')?.invalid && createSupervisorForm.get('emailId')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'ADD_SUPERVISOR.EMAIL.ERROR' | translate }}
+    </div>
+
+    <!-- Contact Number -->
+    <ion-item>
+      <ion-input formControlName="contactNo" type="tel" [placeholder]="'ADD_SUPERVISOR.CONTACT.LABEL' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('contactNo')?.invalid && createSupervisorForm.get('contactNo')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'ADD_SUPERVISOR.CONTACT.ERROR' | translate }}
+    </div>
+
+    <!-- Address Title -->
+    <!-- <div class="ion-padding-start ion-padding-top">
+      <h5>{{ 'ADD_SUPERVISOR.ADDRESS.TITLE' | translate }} : -</h5>
+    </div> -->
+
+    <!-- Address Fields -->
+    <!-- <ion-item>
+      <ion-input formControlName="firstLine" type="text" [placeholder]="'ADD_SUPERVISOR.ADDRESS.FIRST_LINE.LABEL' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('firstLine')?.invalid && createSupervisorForm.get('firstLine')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'ADD_SUPERVISOR.ADDRESS.FIRST_LINE.ERROR' | translate }}
+    </div>
+
+    <ion-item>
+      <ion-input formControlName="country" type="text" [placeholder]="'ADD_SUPERVISOR.ADDRESS.COUNTRY.LABEL' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('country')?.invalid && createSupervisorForm.get('country')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'ADD_SUPERVISOR.ADDRESS.COUNTRY.ERROR' | translate }}
+    </div>
+
+    <ion-item>
+      <ion-input formControlName="state" type="text" [placeholder]="'ADD_SUPERVISOR.ADDRESS.STATE.LABEL' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('state')?.invalid && createSupervisorForm.get('state')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'ADD_SUPERVISOR.ADDRESS.STATE.ERROR' | translate }}
+    </div>
+
+    <ion-item>
+      <ion-input formControlName="dist" type="text" [placeholder]="'ADD_SUPERVISOR.ADDRESS.DISTRICT.LABEL' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('dist')?.invalid && createSupervisorForm.get('dist')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'ADD_SUPERVISOR.ADDRESS.DISTRICT.ERROR' | translate }}
+    </div>
+
+    <ion-item>
+      <ion-input formControlName="pin" type="number" [placeholder]="'ADD_SUPERVISOR.ADDRESS.PINCODE.LABEL' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="createSupervisorForm.get('pin')?.invalid && createSupervisorForm.get('pin')?.touched"
+      class="text-danger ion-padding-start">
+      {{ 'ADD_SUPERVISOR.ADDRESS.PINCODE.ERROR' | translate }}
+    </div> -->
+
+    <!-- Submit Button -->
+    <div class="ion-margin-top">
+      <ion-button expand="block" type="submit" [disabled]="isLoading || createSupervisorForm.invalid">
+        <ng-container *ngIf="!isLoading; else saving">
+          {{ 'ADD_SUPERVISOR.SAVE' | translate }}
+          <ion-icon name="save-outline" slot="end"></ion-icon>
+        </ng-container>
+        <ng-template #saving>
+          {{ 'ADD_SUPERVISOR.SAVING' | translate }}
+          <ion-spinner name="crescent" class="spinner"></ion-spinner>
+        </ng-template>
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>

@@ -1,0 +1,74 @@
+<form [formGroup]="step2Form">
+
+  <!-- Country -->
+  <ion-item>
+    <ion-select interface="popover" placeholder="{{ 'SELECT' | translate }}" formControlName="country"
+      (ionChange)="onCountrySelect($event)">
+      <ion-select-option *ngFor="let country of countries" [value]="country.iso2">
+        {{ country.name | titlecase }} (+{{ country.phonecode }})
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+  <div *ngIf="step2Form.get('country')?.invalid && step2Form.get('country')?.touched" class="error-message mx-3">
+    {{ 'COUNTRY_REQUIRED' | translate }}
+  </div>
+
+  <!-- State -->
+  <ion-item>
+    <ion-select interface="popover" placeholder="{{ 'SELECT' | translate }}" formControlName="state"
+      (ionChange)="onCountrySelect($event)">
+      <ion-select-option *ngFor="let state of states" [value]="state.name">
+        {{ state.name | titlecase }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+  <div *ngIf="step2Form.get('state')?.invalid && step2Form.get('state')?.touched" class="error-message mx-3">
+    {{ 'STATE_REQUIRED' | translate }}
+  </div>
+
+  <!-- City -->
+  <ion-item>
+    <ion-input type="text" formControlName="city" [placeholder]="'CITY_PLACEHOLDER' | translate"></ion-input>
+  </ion-item>
+  <div *ngIf="step2Form.get('city')?.invalid && step2Form.get('city')?.touched" class="error-message mx-3">
+    {{ 'CITY_REQUIRED' | translate }}
+  </div>
+
+  <!-- Zip Code -->
+  <ion-item>
+    <ion-input type="text" formControlName="zip" [placeholder]="'ZIP_CODE_PLACEHOLDER' | translate"></ion-input>
+  </ion-item>
+  <div *ngIf="step2Form.get('zip')?.invalid && step2Form.get('zip')?.touched" class="error-message mx-3">
+    {{ 'ZIP_CODE_REQUIRED' | translate }}
+  </div>
+
+  <!-- Address Line 1 -->
+  <ion-item>
+    <ion-textarea autoGrow="true" formControlName="firstLine"
+      [placeholder]="'ADDRESS_LINE_1_PLACEHOLDER' | translate"></ion-textarea>
+  </ion-item>
+  <div *ngIf="step2Form.get('firstLine')?.invalid && step2Form.get('firstLine')?.touched" class="error-message mx-3">
+    {{ 'ADDRESS_LINE_1_REQUIRED' | translate }}
+  </div>
+
+  <!-- Phone Number -->
+  <ion-item>
+    <ion-label slot="start">+{{ step2Form.get('phoneCode')?.value }}</ion-label>
+    <ion-input type="number" formControlName="phoneNumber" [placeholder]="'PHONE_PLACEHOLDER' | translate"></ion-input>
+  </ion-item>
+  <div *ngIf="step2Form.get('phoneNumber')?.invalid && step2Form.get('phoneNumber')?.touched"
+    class="error-message mx-3">
+    {{ 'PHONE_REQUIRED' | translate }}
+  </div>
+
+  <!-- Center Name -->
+  <ion-item>
+    <ion-input type="text" formControlName="centerName"
+      [placeholder]="'CENTER_NAME_PLACEHOLDER' | translate"></ion-input>
+  </ion-item>
+  <div *ngIf="step2Form.get('centerName')?.invalid && step2Form.get('centerName')?.touched"
+    class="error-message mx-3">
+    {{ 'CENTER_REQUIRED' | translate }}
+  </div>
+
+</form>

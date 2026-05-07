@@ -1,0 +1,122 @@
+<ion-content class="ion-padding">
+  <form [formGroup]="guardianForm" (ngSubmit)="onSubmit()">
+
+    <!-- First Name -->
+    <ion-item>
+      <ion-input type="text" formControlName="firstName"
+        [placeholder]="'guardian.firstName' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="guardianForm.get('firstName')?.invalid && guardianForm.get('firstName')?.touched"
+      class="error-message mx-3">
+      {{ 'guardian.required.firstName' | translate }}
+    </div>
+
+    <!-- Middle Name -->
+    <ion-item>
+      <ion-input type="text" formControlName="middleName"
+        [placeholder]="'guardian.middleName' | translate"></ion-input>
+    </ion-item>
+
+    <!-- Last Name -->
+    <ion-item>
+      <ion-input type="text" formControlName="lastName"
+        [placeholder]="'guardian.lastName' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="guardianForm.get('lastName')?.invalid && guardianForm.get('lastName')?.touched"
+      class="error-message mx-3">
+      {{ 'guardian.required.lastName' | translate }}
+    </div>
+
+    <!-- Relation -->
+    <ion-item>
+      <ion-input type="text" formControlName="relation"
+        [placeholder]="'guardian.relation' | translate"></ion-input>
+    </ion-item>
+
+    <!-- Occupation -->
+    <ion-item>
+      <ion-input type="text" formControlName="occupation"
+        [placeholder]="'guardian.occupation' | translate"></ion-input>
+    </ion-item>
+
+    <!-- Email -->
+    <ion-item>
+      <ion-input type="email" formControlName="emailId"
+        [placeholder]="'guardian.email' | translate"></ion-input>
+    </ion-item>
+
+    <!-- Contact Number -->
+    <ion-item>
+      <ion-input type="tel" formControlName="contactNo"
+        [placeholder]="'guardian.contactNo' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="guardianForm.get('contactNo')?.invalid && guardianForm.get('contactNo')?.touched"
+      class="error-message mx-3">
+      {{ 'guardian.required.contactNo' | translate }}
+    </div>
+
+    <!-- Address Title -->
+    <div class="ion-padding-top ion-padding-start">
+      <h5>{{ 'guardian.address' | translate }} :</h5>
+    </div>
+
+    <!-- First Line -->
+    <ion-item>
+      <ion-input type="text" formControlName="firstLine"
+        [placeholder]="'guardian.firstLine' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="guardianForm.get('firstLine')?.invalid && guardianForm.get('firstLine')?.touched"
+      class="error-message mx-3">
+      {{ 'guardian.required.firstLine' | translate }}
+    </div>
+
+    <!-- Country -->
+    <ion-item>
+      <ion-input type="text" formControlName="country"
+        [placeholder]="'guardian.country' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="guardianForm.get('country')?.invalid && guardianForm.get('country')?.touched"
+      class="error-message mx-3">
+      {{ 'guardian.required.country' | translate }}
+    </div>
+
+    <!-- State -->
+    <ion-item>
+      <ion-input type="text" formControlName="state"
+        [placeholder]="'guardian.state' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="guardianForm.get('state')?.invalid && guardianForm.get('state')?.touched"
+      class="error-message mx-3">
+      {{ 'guardian.required.state' | translate }}
+    </div>
+
+    <!-- District -->
+    <ion-item>
+      <ion-input type="text" formControlName="dist"
+        [placeholder]="'guardian.district' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="guardianForm.get('dist')?.invalid && guardianForm.get('dist')?.touched"
+      class="error-message mx-3">
+      {{ 'guardian.required.district' | translate }}
+    </div>
+
+    <!-- Pincode -->
+    <ion-item>
+      <ion-input type="number" formControlName="pin"
+        [placeholder]="'guardian.pin' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="guardianForm.get('pin')?.invalid && guardianForm.get('pin')?.touched"
+      class="error-message mx-3">
+      {{ 'guardian.required.pin' | translate }}
+    </div>
+
+    <!-- Submit Button -->
+    <div class="ion-text-center ion-padding-top">
+      <ion-button expand="block" type="submit">
+        {{ 'guardian.save' | translate }}
+        <ion-icon name="save-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>

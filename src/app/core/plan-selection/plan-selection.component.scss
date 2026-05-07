@@ -1,0 +1,43 @@
+#container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#ion-card {
+  max-height: 475px;
+  overflow-y: auto;
+}
+
+.plan-card {
+  width: 100%;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.plan-card.selected {
+  border: 2px solid #3880ff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.plan-icon {
+  font-size: 2rem;
+  color: #3880ff;
+  margin-bottom: 10px;
+}
+
+.plan-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.plan-price {
+  font-size: 16px;
+  color: #3880ff;
+}

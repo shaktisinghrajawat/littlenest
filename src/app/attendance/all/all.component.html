@@ -1,0 +1,76 @@
+<div class="attendance-header d-flex flex-row justify-content-between align-items-center mb-3 mx-2">
+  
+  <!-- Total Children Count -->
+  <div class="d-flex flex-column align-items-center total-children">
+    <span class="total-label">{{ 'TOTAL_CHILDREN' | translate }}</span>
+    <span class="total-count">{{ childrenListArray.length + presentAttendanceArray.length }}</span>
+  </div>
+
+  <!-- Date Display -->
+  <div class="d-flex flex-column align-items-center date-container">
+    <span class="date-label">{{ 'DATE' | translate }}</span>
+    <span class="date-value">{{ date | date: 'dd MMM yyyy' }}</span>
+  </div>
+
+</div>
+
+<ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+  <ion-refresher-content></ion-refresher-content>
+</ion-refresher>
+
+<div class="no-data-container" *ngIf="childrenListArray.length == 0 && presentAttendanceArray.length == 0">
+  <img src="../assets/no-data.svg" alt="No Data Available" class="no-data-image" />
+  <p class="no-data-text">{{ 'NO_ATTENDANCE' | translate }}</p>
+</div>
+
+<!-- FOR PENDING CHECK-IN STUDENTS -->
+<ion-list aria-hidden="false">
+  <ion-card *ngFor="let child of childrenListArray" class="attendance-card m-2">
+    <ion-card-content>
+      <ion-item lines="none" color="none">
+        <ion-avatar slot="start" class="avatar">
+          <img *ngIf="child?.profilePic; else defaultAvatar" [src]="child?.profilePic | sanitize"
+            [alt]="child?.firstName">
+          <ng-template #defaultAvatar>
+            <img alt="Silhouette of a person's head" src="../assets/avatar/both avatar.webp" />
+          </ng-template>
+        </ion-avatar>
+  
+        <ion-label>
+          <h2>{{ child?.firstName | titlecase }} {{ child?.middleName | titlecase }} {{ child?.lastName | titlecase }}</h2>
+        </ion-label>
+  
+        <ion-avatar (click)="checkInTime(child)" slot="end" class="check-in-icon">
+          <ion-icon name="enter-outline" color="secondary"></ion-icon>
+        </ion-avatar>
+  
+        <ion-avatar (click)="presentOtherStatusAlert(child)" slot="end" class="check-in-icon">
+          <ion-icon name="ellipsis-vertical-circle-outline" color="secondary"></ion-icon>
+        </ion-avatar>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- FOR CHECKED-IN STUDENTS -->
+  <ion-card *ngFor="let data of presentAttendanceArray" class="attendance-card m-2">
+    <ion-card-content>
+      <ion-item lines="none" color="none">
+        <ion-avatar slot="start" class="avatar">
+          <img *ngIf="data?.profilePic; else defaultAvatarCheckedIn" [src]="data?.profilePic" [alt]="data?.firstName">
+          <ng-template #defaultAvatarCheckedIn>
+            <img alt="Silhouette of a person's head" src="../assets/avatar/both avatar.webp" />
+          </ng-template>
+        </ion-avatar>
+  
+        <ion-label>
+          <h2>{{ data?.firstName | titlecase }} {{ data?.middleName | titlecase }} {{ data?.lastName | titlecase }}</h2>
+        </ion-label>
+  
+        <ion-text [color]="getStatusColor(data?.status)" slot="end" class="status-text">
+          {{ data?.status | titlecase }}
+        </ion-text>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+</ion-list>
+

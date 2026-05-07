@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="little-home/profile"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'ATTENDANCE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="p-3">
+    <ion-segment [(ngModel)]="selectedSegment" class="mb-2">
+      <ion-segment-button value="all" *ngIf="hasPermission('add-attendance')">
+        <ion-label>{{ 'ALL' | translate }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="present" *ngIf="hasPermission('view-attendance')">
+        <ion-label>{{ 'PRESENT' | translate }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Conditionally Render Content Based on Selected Segment -->
+  <div *ngIf="selectedSegment === 'all'">
+    <app-all></app-all>
+  </div>
+
+  <div *ngIf="selectedSegment === 'present'">
+    <app-present></app-present>
+  </div>
+
+</ion-content>

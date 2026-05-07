@@ -1,0 +1,259 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-title>{{ LoggedInUser?.firstName | titlecase }} {{ LoggedInUser?.middleName | titlecase }} {{
+      LoggedInUser?.lastName | titlecase }}</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-select [(ngModel)]="selectedLanguage" (ionChange)="changeLanguage($event.detail.value)">
+        <ion-select-option value="en">En</ion-select-option>
+        <ion-select-option value="fr">Fr</ion-select-option>
+      </ion-select>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Profile Card
+  <ion-card class="profile-card text-center m-1">
+    <div class="profile-header m-2">
+      <ion-item lines="lines" class="ion-align-items-center">
+        <label for="upload-pic" slot="start">
+          <ion-avatar class="user-avatar">
+            <img *ngIf="profilePreview || LoggedInUser?.profilePic; else defaultAvatar"
+              [src]="profilePreview || (LoggedInUser?.profilePic | sanitize)" alt="User Avatar">
+            <ng-template #defaultAvatar>
+              <ion-icon name="person-circle-outline" style="width: 100%; height: 100%;"></ion-icon>
+            </ng-template>
+          </ion-avatar>
+        </label>
+
+        <ion-label>
+          <h2 class="h3 fw-bold">{{ LoggedInUser?.firstName | titlecase }} {{ LoggedInUser?.middleName | titlecase }} {{
+            LoggedInUser?.lastName | titlecase }}</h2>
+          <span>{{ LoggedInUser?.emailId }}</span>
+        </ion-label>
+
+        <ion-icon slot="end" class="edit-icon" name="create-outline" (click)="selectProfileImage()"></ion-icon>
+
+      </ion-item>
+    </div>
+
+    Logout Button
+    <div class="logout-container mb-2">
+      <ion-button expand="block" color="medium" class="logout-button" (click)="logOut($event)">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        <ion-label class="logout-label">
+          {{ 'PROFILE.LOGOUT' | translate }}
+        </ion-label>
+      </ion-button>
+    </div>
+  </ion-card> -->
+
+
+
+  <!-- User Details List -->
+  <!-- <ion-card class="details-card m-2">
+
+    <ion-card-content>
+
+      <ion-item *ngIf="LoggedInUser?.userName" color="none">
+        <ion-label>
+          <h3>{{ 'PROFILE.USERNAME' | translate }}</h3>
+          <p>{{ LoggedInUser?.userName }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item *ngIf="LoggedInUser?.contactNo" color="none">
+        <ion-label>
+          <h3>{{ 'PROFILE.PHONE' | translate }}</h3>
+          <p>{{ LoggedInUser?.contactNo }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item *ngIf="LoggedInUser?.role" color="none">
+        <ion-label>
+          <h3>{{ 'PROFILE.ROLE' | translate }}</h3>
+          <p>{{ LoggedInUser?.role | titlecase }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item *ngIf="LoggedInUser?.address?.firstLine" color="none">
+        <ion-label>
+          <h3>{{ 'PROFILE.ADDRESS' | translate }}</h3>
+          <p>
+            {{ LoggedInUser?.address?.firstLine | titlecase }},
+            {{ LoggedInUser?.address?.secondLine ? LoggedInUser?.address?.secondLine + ', ' : '' | titlecase }}
+            {{ LoggedInUser?.address?.dist | titlecase }},
+            {{ LoggedInUser?.address?.state | titlecase }},
+            {{ LoggedInUser?.address?.country | titlecase }} - {{ LoggedInUser?.address?.pin }}
+          </p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item *ngIf="LoggedInUser?.orgName" color="none">
+        <ion-label>
+          <h3>{{ 'PROFILE.ORGANIZATION' | translate }}</h3>
+          <p>{{ LoggedInUser?.orgName | titlecase }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item color="none" (click)="verifyPasswordBeforeView()" button detail>
+        <ion-label>
+          <h3>User Agreement & Privacy Policy</h3>
+          <p>Tap to view what was accepted at registration</p>
+        </ion-label>
+      </ion-item>
+
+
+    </ion-card-content>
+  </ion-card> -->
+
+  <ion-card class="profile-card text-center m-1">
+
+    <div class="profile-header m-2 ion-text-center">
+
+      <!-- Profile Avatar -->
+      <div class="avatar-container">
+        <ion-avatar class="user-avatar">
+          <img *ngIf="profilePreview || LoggedInUser?.profilePic; else defaultAvatar"
+            [src]="profilePreview || (LoggedInUser?.profilePic | sanitize)" alt="User Avatar">
+          <ng-template #defaultAvatar>
+            <ion-icon name="person-circle-outline" style="width: 100%; height: 100%;"></ion-icon>
+          </ng-template>
+        </ion-avatar>
+
+        <!-- Edit Icon floating on Avatar -->
+        <ion-icon class="edit-icon" name="create-outline" (click)="selectProfileImage()"></ion-icon>
+      </div>
+
+      <!-- User Details -->
+      <h2 class="h3 fw-bold mt-2">
+        {{ LoggedInUser?.firstName | titlecase }} {{ LoggedInUser?.middleName | titlecase }} {{ LoggedInUser?.lastName |
+        titlecase }}
+      </h2>
+      <p>{{ LoggedInUser?.emailId }}</p>
+
+    </div>
+
+    <!-- Logout Button -->
+    <div class="logout-container mb-2">
+      <ion-button expand="block" color="medium" class="logout-button" (click)="logOut($event)">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        <ion-label class="logout-label">
+          {{ 'PROFILE.LOGOUT' | translate }}
+        </ion-label>
+      </ion-button>
+    </div>
+
+  </ion-card>
+
+
+  <ion-accordion-group expand="inset">
+    <ion-accordion value="userDetails">
+      <!-- Accordion Header -->
+      <ion-item slot="header">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-label>More Info</ion-label>
+      </ion-item>
+
+      <!-- Accordion Content -->
+      <div slot="content">
+        <ion-card class="details-card">
+
+          <ion-card-content>
+
+            <ion-item *ngIf="LoggedInUser?.userName" color="none">
+              <ion-label>
+                <h3>{{ 'PROFILE.USERNAME' | translate }}</h3>
+                <p>{{ LoggedInUser?.userName }}</p>
+              </ion-label>
+            </ion-item>
+
+            <ion-item *ngIf="LoggedInUser?.contactNo" color="none">
+              <ion-label>
+                <h3>{{ 'PROFILE.PHONE' | translate }}</h3>
+                <p>{{ LoggedInUser?.contactNo }}</p>
+              </ion-label>
+            </ion-item>
+
+            <ion-item *ngIf="LoggedInUser?.role" color="none">
+              <ion-label>
+                <h3>{{ 'PROFILE.ROLE' | translate }}</h3>
+                <p>{{ LoggedInUser?.role | titlecase }}</p>
+              </ion-label>
+            </ion-item>
+
+            <ion-item *ngIf="LoggedInUser?.address?.firstLine" color="none">
+              <ion-label>
+                <h3>{{ 'PROFILE.ADDRESS' | translate }}</h3>
+                <p>
+                  {{ LoggedInUser?.address?.firstLine | titlecase }},
+                  {{ LoggedInUser?.address?.secondLine ? (LoggedInUser?.address?.secondLine + ', ') : '' | titlecase }}
+                  {{ LoggedInUser?.address?.dist | titlecase }},
+                  {{ LoggedInUser?.address?.state | titlecase }},
+                  {{ LoggedInUser?.address?.country | titlecase }} - {{ LoggedInUser?.address?.pin }}
+                </p>
+              </ion-label>
+            </ion-item>
+
+            <ion-item *ngIf="LoggedInUser?.orgName" color="none">
+              <ion-label>
+                <h3>{{ 'PROFILE.ORGANIZATION' | translate }}</h3>
+                <p>{{ LoggedInUser?.orgName | titlecase }}</p>
+              </ion-label>
+            </ion-item>
+
+            <ion-item color="none" (click)="verifyPasswordBeforeView()" button detail>
+              <ion-label>
+                <h3>User Agreement & Privacy Policy</h3>
+                <p>Tap to view what was accepted at registration</p>
+              </ion-label>
+            </ion-item>
+
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+
+  <!-- Quick Action Shortcuts -->
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6">
+        <ion-card class="shortcut-card" routerLink="/attendance">
+          <ion-card-content>
+            <ion-icon name="calendar-outline" size="large"></ion-icon>
+            <p>Attendance</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6">
+        <ion-card class="shortcut-card" routerLink="/reports">
+          <ion-card-content>
+            <ion-icon name="bookmarks-outline" size="large"></ion-icon>
+            <p>Reports</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6" *ngIf="hasPermission('view-setting')">
+        <ion-card class="shortcut-card" routerLink="/setting">
+          <ion-card-content>
+            <ion-icon name="settings-outline" size="large"></ion-icon>
+            <p>Settings</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

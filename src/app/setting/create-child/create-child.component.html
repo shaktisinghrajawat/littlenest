@@ -1,0 +1,62 @@
+<!-- <ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/setting"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'ADD_CHILDREN_DETAILS.TITLE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <app-add-edit-pri-guar *ngIf="currentIndex == 0" [primaryGuardianForm]="primaryGuardianForm"
+    (primaryGuardianPic)="onFileSelected($event,'primaryGuardian')">
+  </app-add-edit-pri-guar>
+
+  <app-add-edit-sec-guar *ngIf="currentIndex == 1" [secondaryGuardianForm]="secondaryGuardianForm"
+    (secondaryGuardianPic)="onFileSelected($event,'secondaryGuardian')">
+  </app-add-edit-sec-guar>
+
+  <app-add-edit-children *ngIf="currentIndex == 2" [createChildForm]="createChildForm"
+    (childrenPic)="onChildFileSelected($event)" [formArray]="formArray" (addNotherChildren)="addMore()"
+    (removeChildren)="removeChild($event)">
+  </app-add-edit-children>
+
+
+
+</ion-content>
+
+<ion-footer>
+  <div class="d-flex flex-row justify-content-center">
+
+    <ion-button color="medium" (click)="back()" [disabled]="currentIndex == 0">
+      <ion-icon name="arrow-back-circle-outline"></ion-icon>
+      &nbsp;{{ 'ADD_CHILDREN_DETAILS.BACK' | translate }}
+    </ion-button>
+
+    <ion-button (click)="next()" class="mx-3" *ngIf="currentIndex <= 1" [disabled]="isLoading">
+      <ng-container *ngIf="!isLoading; else processing">
+        {{ 'ADD_CHILDREN_DETAILS.NEXT' | translate }}&nbsp;
+        <ion-icon name="arrow-forward-circle-outline"></ion-icon>
+      </ng-container>
+      <ng-template #processing>
+        {{ 'ADD_CHILDREN_DETAILS.PROCESSING' | translate }}...
+        <ion-spinner name="crescent" class="spinner"></ion-spinner>
+      </ng-template>
+    </ion-button>
+
+    <ion-button (click)="submit()" class="mx-3" *ngIf="currentIndex == 2" [disabled]="isSubmitting">
+      <ng-container *ngIf="!isSubmitting; else submitting">
+        {{ 'ADD_CHILDREN_DETAILS.SUBMIT' | translate }}&nbsp;
+        <ion-icon name="save-outline"></ion-icon>
+      </ng-container>
+      <ng-template #submitting>
+        {{ 'ADD_CHILDREN_DETAILS.SUBMITTING' | translate }}...
+        <ion-spinner name="crescent" class="spinner"></ion-spinner>
+      </ng-template>
+    </ion-button>
+
+  </div>
+</ion-footer> -->
+
+<ion-router-outlet id="main-content" aria-hidden="true"></ion-router-outlet>

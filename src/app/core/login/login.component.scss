@@ -1,0 +1,69 @@
+.username-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.username-container input {
+  flex: 1;
+  padding-right: 40px;
+}
+
+.username-icon {
+  position: absolute;
+  right: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #007bff;
+}
+
+.username-icon:hover {
+  color: #0056b3;
+}
+
+.terms-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.terms-card {
+  width: 100%;
+  max-width: 500px;
+  height: 60vh;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 1rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Optional: scroll styling */
+.card-body::-webkit-scrollbar {
+  width: 6px;
+}
+.card-body::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+.card-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card-footer {
+  padding: 0.75rem 1rem;
+}
+

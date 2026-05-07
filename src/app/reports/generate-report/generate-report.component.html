@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/reports"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'MONTHLY_REPORTS.TITLE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <ion-list class="report-list">
+    <ion-card *ngFor="let month of filteredMonths; index as index" class="m-2">
+      <ion-card-content>
+        <ion-item button detail="false" lines="none" color="none" (click)="generateMonthlyPDF(index)">
+          <ion-label>
+            <h2>{{ month }}</h2>
+          </ion-label>
+          <ion-icon name="download-outline" slot="end" class="download-icon"></ion-icon>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+</ion-content>

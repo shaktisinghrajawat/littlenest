@@ -1,0 +1,231 @@
+<!-- <ion-app>
+
+  SIDE PART
+  <ion-menu contentId="main-content">
+    <ion-header>
+      <ion-toolbar color="secondary">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="12">
+              <ion-avatar *ngIf="loggedInUser?.profilePic">
+                <img [src]="loggedInUser?.profilePic | sanitize" alt="User Profile Image">
+              </ion-avatar>
+              <ion-avatar *ngIf="!loggedInUser?.profilePic">
+                <img alt="Silhouette of a person's head" src="../assets/avatar/both avatar.webp" />
+              </ion-avatar>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <ion-grid>
+          <ion-row>
+            <ion-col size="12">
+              <h4>{{loggedInUser?.firstName |titlecase}} {{loggedInUser?.middleName |titlecase}}
+                {{loggedInUser?.lastName |titlecase}}</h4>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <ion-list>
+
+        Home
+        <ion-menu-toggle auto-hide="true">
+          <ion-item routerLink="landing-page" routerLinkActive="active">
+            <ion-icon routerLinkActive="active" name="home-outline" slot="start"></ion-icon>
+            <span>Home</span>
+          </ion-item>
+        </ion-menu-toggle>
+
+        Attendance
+        <ion-menu-toggle auto-hide="true" *ngIf="loggedInUser?.role == 'supervisor' || loggedInUser?.role == 'owner'">
+          <ion-item routerLink="attendance" routerLinkActive="active">
+            <ion-icon routerLinkActive="active" name="checkbox-outline" slot="start"></ion-icon>
+            <span>Attendance</span>
+          </ion-item>
+        </ion-menu-toggle>
+
+        Create Children
+        <ion-menu-toggle auto-hide="true" *ngIf="loggedInUser?.role == 'supervisor' || loggedInUser?.role == 'owner'">
+          <ion-item routerLink="children" routerLinkActive="active">
+            <ion-icon routerLinkActive="active" name="person-add-outline" slot="start"></ion-icon>
+            <span>Add Children Details</span>
+          </ion-item>
+        </ion-menu-toggle>
+
+        My Children
+        <ion-menu-toggle auto-hide="true">
+          <ion-item routerLink="my-children" routerLinkActive="active">
+            <ion-icon routerLinkActive="active" name="happy-outline" slot="start"></ion-icon>
+            <span>My Children</span>
+          </ion-item>
+        </ion-menu-toggle>
+
+        My Children
+        <ion-menu-toggle auto-hide="true">
+          <ion-item routerLink="reports" routerLinkActive="active">
+            <ion-icon routerLinkActive="active" name="document-text-outline" slot="start"></ion-icon>
+            <span>Reports</span>
+          </ion-item>
+        </ion-menu-toggle>
+
+        My Post
+        <ion-menu-toggle auto-hide="true" *ngIf="loggedInUser?.role == 'supervisor' || loggedInUser?.role == 'owner'">
+          <ion-item routerLink="post" routerLinkActive="active">
+            <ion-icon routerLinkActive="active" name="newspaper-outline" slot="start"></ion-icon>
+            <span>My Post</span>
+          </ion-item>
+        </ion-menu-toggle>
+
+        Message
+        <ion-menu-toggle auto-hide="true">
+          <ion-item routerLink="message" routerLinkActive="active">
+            <ion-icon routerLinkActive="active" name="chatbox-ellipses-outline" slot="start"></ion-icon>
+            <span>Message</span>
+          </ion-item>
+        </ion-menu-toggle>
+
+        createSupervisorPage
+        <ion-menu-toggle auto-hide="true" *ngIf="loggedInUser?.role == 'supervisor'">
+          <ion-item routerLink="supervisor" routerLinkActive="active">
+            <ion-icon routerLinkActive="active" name="person-add-outline" slot="start"></ion-icon>
+            <span>Add Supervisor Details</span>
+          </ion-item>
+        </ion-menu-toggle>
+
+        My Profile
+        <ion-menu-toggle auto-hide="true">
+          <ion-item routerLink="profile" routerLinkActive="active">
+            <ion-icon routerLinkActive="active" name="id-card-outline" slot="start"></ion-icon>
+            <span>My Profile</span>
+          </ion-item>
+        </ion-menu-toggle>
+
+        Log Out
+        <ion-menu-toggle auto-hide="true">
+          <ion-item routerLink="/login" (click)="logOut()">
+            <ion-icon name="exit-outline" slot="start"></ion-icon>
+            <span>Log Out</span>
+          </ion-item>
+        </ion-menu-toggle>
+
+      </ion-list>
+    </ion-content>
+
+  </ion-menu>
+
+  HEADER PART
+  <ion-header>
+    <ion-toolbar color="secondary">
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+
+      <ion-title>Day Care</ion-title>
+
+      <ion-buttons slot="end">
+        <ion-button (click)="setOpen(true)">
+          <ion-icon name="notifications-outline"></ion-icon>
+          <ion-badge *ngIf="unreadNotifications" color="danger" slot="end" class="dot-badge"></ion-badge>
+        </ion-button>
+      </ion-buttons>
+      <ion-buttons slot="end">
+        <ion-button routerLink="message">
+          <ion-icon name="chatbox-ellipses-outline"></ion-icon>
+          <ion-badge color="danger" slot="end" class="dot-badge"></ion-badge>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="modal">
+    <ion-modal [isOpen]="isModalOpen" [initialBreakpoint]="1.0" [breakpoints]="[0, 0.25, 0.5, 0.75,1.0]"
+      [backdropDismiss]="false" [backdropBreakpoint]="0.5">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Notifications</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="setOpen(false)">Close</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content>
+          <app-notifications [notifications]="notificationArray"></app-notifications>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+  </div>
+
+  ROUTER OUTLET PART
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+
+</ion-app> -->
+
+<!-- HEADER PART -->
+<!-- <ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>{{ loggedInUser?.orgName | titlecase }}</ion-title>
+
+    Setting Icon
+    <ion-buttons slot="end" *ngIf="hasPermission('view-setting')">
+      <ion-button routerLink="/setting" routerDirection="forward">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    Notification Icon
+    <ion-buttons slot="end">
+      <ion-button routerLink="/notifications" routerDirection="forward">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <ion-badge color="danger" slot="end" class="dot-badge"></ion-badge>
+      </ion-button>
+    </ion-buttons>
+
+    Message Icon
+    <ion-buttons slot="end">
+      <ion-button routerLink="/message" routerDirection="forward">
+        <ion-icon name="chatbox-ellipses-outline"></ion-icon>
+        <ion-badge color="danger" slot="end" class="dot-badge"></ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header> -->
+
+
+<ion-tabs>
+  <ion-tab-bar slot="bottom">
+
+    <ion-tab-button tab="landing-page">
+      <ion-icon name="home"></ion-icon>
+    </ion-tab-button>
+
+    <ion-tab-button tab="attendance">
+      <ion-icon name="bag-check"></ion-icon>
+    </ion-tab-button>
+
+    <ion-tab-button tab="reports">
+      <ion-icon name="document-text"></ion-icon>
+    </ion-tab-button>
+
+    <ion-tab-button tab="post" *ngIf="hasPermission('add-post')">
+      <ion-icon name="image"></ion-icon>
+    </ion-tab-button>
+
+    <ion-tab-button tab="my-children">
+      <ion-icon name="people"></ion-icon>
+    </ion-tab-button>
+
+    <ion-tab-button tab="profile" class="profile-tab-button">
+      <ion-avatar *ngIf="loggedInUser?.profilePic" class="profile-avatar">
+        <img [src]="loggedInUser?.profilePic | sanitize" alt="User Profile Image">
+      </ion-avatar>
+      <ion-avatar *ngIf="!loggedInUser?.profilePic" class="profile-avatar">
+        <img alt="Silhouette of a person's head" src="../assets/avatar/both avatar.webp" />
+      </ion-avatar>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-tabs>

@@ -1,0 +1,38 @@
+.profile-tab-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .profile-avatar {
+        --size: 28px;
+        /* Adjust to match the icon size */
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        /* Ensures the image stays circular */
+        overflow: hidden;
+        /* Ensures no overflow beyond the rounded edges */
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* Ensures the image scales properly */
+    }
+}
+
+ion-tab-bar {
+    ion-icon {
+        font-weight: bold;
+        /* Make the icons bold */
+    }
+
+    ion-tab-button {
+        --color-selected: var(--ion-color-primary);
+        /* Ensure the selected icon is highlighted */
+        --color: var(--ion-color-dark);
+        /* Color for unselected icons */
+    }
+}
+

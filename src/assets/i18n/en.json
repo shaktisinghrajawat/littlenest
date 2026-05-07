@@ -1,0 +1,536 @@
+{
+  "APP_NAME": "LittleNest",
+  "TAGLINE": "A Home Away From Home",
+  "WELCOME_MESSAGE": "Welcome to LittleNest, let`s start journey",
+  "SIGN_IN": "Sign In",
+  "REGISTER": "Register",
+  "SWITCH_LANGUAGE": "Switch Language",
+  "ENGLISH": "🇬🇧 English",
+  "FRENCH": "🇫🇷 French",
+  
+  "LOGIN_TITLE": "Login to your account",
+  "USERNAME": "User name",
+  "USERNAME_ERROR": "Valid username is required.",
+  "PASSWORD": "Password",
+  "PASSWORD_ERROR": "Password is required and should be at least 6 characters.",
+  "FORGOT_PASSWORD": "Forgot password",
+  "LOGIN": "Login",
+  "LOGGING_IN": "Logging in...",
+  "FIRST_TIME_LOGIN": "First Time Login",
+  "NO_ACCOUNT": "Don't have an account?",
+  "REGISTER_HERE": "Register here",
+  "OR": "OR",
+  "START_FREE_TRIAL": "Start Free Trial",
+
+  "FORGOT_USERNAME_TITLE": "Forgot Username",
+  "ENTER_EMAIL_TO_RECOVER": "Enter your email to receive your username.",
+  "SEND": "Send",
+  "CANCEL": "Cancel",
+  "INVALID_EMAIL": "Please enter a valid email address.",
+  "USERNAME_SENT_TO_EMAIL": "Your username has been sent to your email.",
+  "EMAIL_NOT_FOUND": "We couldn't find an account with that email.",
+
+  "FORGOT_USERNAME": "Forgot User Name",
+  "EMAIL": "Email Address",
+  "EMAIL_PLACEHOLDER": "Enter Email Address",
+  "EMAIL_ERROR": "Please provide a valid email address!",
+  "USERNAME_PLACEHOLDER": "Enter user name",
+  "SEND_USERNAME_INFO": "We will send you all your usernames to your email address",
+  "SEND_USERNAME": "Send User Name",
+  "SENDING": "Sending...",
+  "SEND_OTP": "Send OTP",
+  "OTP": "Enter OTP",
+  "OTP_PLACEHOLDER": "Enter Valid OTP",
+  "OTP_ERROR": "Please provide a valid OTP!",
+  "NEW_PASSWORD": "New Password",
+  "NEW_PASSWORD_PLACEHOLDER": "Enter new password",
+  "NEW_PASSWORD_ERROR": "Please provide a new password!",
+  "NEW_PASSWORD_RULES": "The password must contain a minimum of 6 characters, including at least one uppercase letter, one lowercase letter, one number, and one special character.",
+  "NEW_PASSWORD_WHITESPACE_ERROR": "Input cannot contain whitespace",
+  "CONFIRM_PASSWORD": "Confirm Password",
+  "CONFIRM_PASSWORD_PLACEHOLDER": "Enter Confirm Password",
+  "CONFIRM_PASSWORD_ERROR": "Please provide confirm password!",
+  "PASSWORD_MISMATCH_ERROR": "Two passwords that you enter are different from each other!",
+  "SUBMIT": "Submit",
+  "SUBMITTING": "Submitting...",
+
+  "SIGN_UP_TITLE": "Organization Sign Up",
+  "BACK": "Back",
+  "NEXT": "Next",
+
+  "FIRST_NAME": "First Name",
+  "FIRST_NAME_PLACEHOLDER": "First name",
+  "FIRST_NAME_REQUIRED": "First name is required.",
+
+  "LAST_NAME": "Last Name",
+  "LAST_NAME_PLACEHOLDER": "Last name",
+  "LAST_NAME_REQUIRED": "Last name is required.",
+
+  "EMAIL_REQUIRED": "Valid email is required.",
+
+  "PASSWORD_PLACEHOLDER": "Enter password",
+  "PASSWORD_PATTERN_ERROR": "The password must contain a minimum of 6 characters, including at least one uppercase letter, one lowercase letter, one number, and one special character.",
+  "PASSWORD_WHITESPACE_ERROR": "Input cannot contain whitespace",
+  "PASSWORD_REQUIRED": "Please provide a new password!",
+
+  "CONFIRM_PASSWORD_REQUIRED": "Please provide confirm password!",
+  "CONFIRM_PASSWORD_MISMATCH": "Two passwords that you enter are different from each other!",
+
+  "COUNTRY": "Country",
+  "COUNTRY_REQUIRED": "Country is required.",
+  "STATE": "State/Province",
+  "STATE_REQUIRED": "State/Province is required.",
+  "CITY": "Town/Ville/Bourg",
+  "CITY_PLACEHOLDER": "Enter town/village/city",
+  "CITY_REQUIRED": "City/Ville/Bourg is required.",
+  "PHONE_NUMBER": "Phone Number",
+  "PHONE_PLACEHOLDER": "Enter phone number",
+  "PHONE_REQUIRED": "Phone number is required.",
+  "CENTER_NAME": "Center Name",
+  "CENTER_NAME_PLACEHOLDER": "Enter center name",
+  "CENTER_REQUIRED":"Center name is required",
+  "SELECT": "Select",
+
+  "ADDRESS_LINE_1": "Address Line 1",
+  "ADDRESS_LINE_1_PLACEHOLDER": "Addres",
+  "ADDRESS_LINE_1_REQUIRED": "Address Line 1 is required.",
+  "ADDRESS_LINE_2": "Address Line 2 (Optional)",
+  "ADDRESS_LINE_2_PLACEHOLDER": "Enter second line of address",
+  "ZIP_CODE": "Zip Code",
+  "ZIP_CODE_PLACEHOLDER": "Enter zip code",
+  "ZIP_CODE_REQUIRED": "Enter a valid zip code.",
+
+
+  "TODAYS_ATTENDANCE": "Today's Attendance",
+  "CHECK_IN": "Check In",
+  "CHECK_OUT": "Check Out",
+  "NAP_REPORTS": "Nap Reports",
+  "NAP": "Nap",
+  "HOURS": "hours",
+  "MINUTES": "minutes",
+  "NO_FEEDS_AVAILABLE": "No Feeds Available",
+  "FEEDS": "Feeds",
+
+
+  "ATTENDANCE": "Attendance",
+  "ALL": "All",
+  "PRESENT": "Present",
+
+  "TOTAL_CHILDREN": "Total Children",
+  "DATE": "Date",
+  "NO_ATTENDANCE": "No Attendance Available",
+  "CLOSE": "Close",
+  "NOT_PRESENT": "Not Present",
+  "SICK": "Sick",
+  "ON_VACATION": "On Vacation",
+
+  "PRESENT_CHILDREN": "Present Children",
+
+
+  "REPORTS": "Reports",
+  "NO_REPORTS": "No Reports Available",
+  "CLICK_TO_DOWNLOAD": "Click on the profile to download the monthly report",
+
+  "DAILY_REPORT": {
+    "TITLE": "Daily Report",
+    "NAP": "Nap",
+    "DIAPERING": "Diapering",
+    "LUNCH_SNACKS": "Lunch & Snacks",
+    "ACTIVITY": "Activity",
+    "NAP_DETAILS": "Nap Details",
+    "HOURS": "Hours",
+    "MINUTES": "Minutes",
+    "NEXT_DIAPERING": "Next: Diapering",
+    "SUBMIT_REPORT": "Submit Report",
+    "ADDING_REPORT": "Adding Report...",
+    "DIAPERING_DETAILS": "Diapering Details",
+    "WET_TIME": "Wet Time",
+    "DRY_TIME": "Dry Time",
+    "PREVIOUS_NAP": "Previous: Nap",
+    "NEXT_LUNCH": "Next: Lunch & Snacks",
+    "SUBMIT_REPORT_DIAPERING": "Submit Report",
+    "LUNCH": "Lunch",
+    "SNACK": "Snack",
+    "PREVIOUS_DIAPERING": "Previous: Diapering",
+    "NEXT_ACTIVITY": "Next: Activity",
+    "SUBMIT_REPORT_LUNCH": "Submit Report",
+    "ACTIVITY_DETAILS": "Activity Details",
+    "SELECT_IMAGE": "Select Image",
+    "ACTIVITY_DESCRIPTION": "Activity Description",
+    "PREVIOUS_LUNCH": "Previous: Lunch & Snacks",
+    "SUBMIT_REPORT_ACTIVITY": "Submit Report"
+  },
+
+  "MONTHLY_REPORTS": {
+    "TITLE": "Monthly Reports"
+  },
+
+  "CHILD_REPORT": {
+    "TITLE": "{{ date }} Report",
+    "FILTER": "Filter",
+    "REPORT": "Report",
+    "ACTIVITY_EXPRESSION": "Activity Expression",
+    "LUNCH": "Lunch",
+    "NAP": "Nap",
+    "DIAPERING": "Diapering",
+    "WET": "Wet",
+    "BM": "BM",
+    "SNACK": "Snack",
+    "NO_REPORTS": "No Reports Available"
+  },
+
+
+
+  "MY_CHILDREN": {
+    "TITLE": "Kids",
+    "NO_CHILDREN": "No Children Available",
+    "TAP_TO_VIEW": "Tap to view details"
+  },
+  "CHILD_PROFILE": {
+    "TITLE": "Profile",
+    "AVATAR_ALT": "Child Avatar",
+    "DEFAULT_AVATAR_ALT": "Default Avatar",
+    "DOB": "Date of Birth",
+    "ALLERGY": "Allergy",
+  "PHOTO_ALLOWED": "Photo Permission",
+  "FOOD_ALLERGY": "Food Allergy",
+  "OTHER_PERMISSION": "Other Permission",
+  "PERMISSIONS": "Special Permissions",
+  "NO_DESC": "No description provided",
+    "SUPERVISOR_INFO": "Supervisor Information",
+    "NAME": "Name",
+    "PHONE": "Phone",
+    "EMAIL": "Email",
+    "ADDRESS": "Address",
+    "PRIMARY_GUARDIAN": "Primary Guardian",
+    "SECONDARY_GUARDIAN": "Secondary Guardian"
+  },
+
+
+
+  "MESSAGING": {
+    "TITLE": "Chat",
+    "NO_DATA_ALT": "No Data Available",
+    "NO_CHATS": "No Chats Available",
+    "AVATAR_ALT": "Silhouette of a person's head",
+    "TAP_TO_OPEN": "Tap to open chat"
+  },
+  "MESSAGE_VIEW": {
+    "PLACEHOLDER": "Message"
+  },
+
+
+
+ "PROFILE": {
+    "CHANGE_PASSWORD": "Change Password",
+    "USERNAME": "Username",
+    "PHONE": "Phone",
+    "ROLE": "Role",
+    "ADDRESS": "Address",
+    "ORGANIZATION": "Organization",
+    "LOGOUT": "Log Out"
+  },
+
+
+
+  "NOTIFICATIONS": {
+    "TITLE": "Notifications",
+    "CHILD": "Child",
+    "SUPERVISOR": "Supervisor",
+    "CHECK_IN": "Check In",
+    "CHECK_OUT": "Check Out",
+    "NEW": "New",
+    "NO_NOTIFICATIONS": "No notifications available",
+     "SHOW_MORE": "Show More",
+  "SHOW_LESS": "Show Less"
+  },
+
+
+
+  "MY_POSTS": {
+    "MY_FEEDS": "My Feeds",
+    "ADD_NEW_POST": "Add New Post",
+    "NO_FEEDS": "No Feeds",
+    "IMAGE_ALT": "User Image"
+  },
+  "ADD_POST": {
+    "TITLE": "Add New Post",
+    "SELECT_IMAGE": "Select Image",
+    "IMAGE_ALT": "Selected Image",
+    "POST_TITLE":"Post Title",
+    "DESCRIPTION": "Description",
+    "POST": "Post",
+    "POSTING": "Posting..."
+  },
+
+
+
+  "SETTINGS": {
+    "TITLE": "Settings",
+    "ADD_SUPERVISOR": {
+      "TITLE": "Add Supervisor",
+      "DESCRIPTION": "Add a new supervisor to manage daycare operations."
+    },
+    "ADD_CHILDREN": {
+      "TITLE": "Add Children",
+      "DESCRIPTION": "Register new children for daycare services."
+    }
+  },
+
+  "ADD_SUPERVISOR": {
+    "TITLE": "Add Supervisor Details",
+    "FIRST_NAME": {
+      "LABEL": "Supervisor First Name",
+      "PLACEHOLDER": "First name",
+      "ERROR": "Supervisor first name is required."
+    },
+    "MIDDLE_NAME": {
+      "LABEL": "Supervisor Middle Name",
+      "PLACEHOLDER": "Middle name"
+    },
+    "LAST_NAME": {
+      "LABEL": "Supervisor Last Name",
+      "PLACEHOLDER": "Last name",
+      "ERROR": "Supervisor last name is required."
+    },
+    "EMAIL": {
+      "LABEL": "Supervisor Email Address",
+      "PLACEHOLDER": "Email",
+      "ERROR": "Supervisor valid email is required."
+    },
+    "CONTACT": {
+      "LABEL": "Supervisor Contact Number",
+      "PLACEHOLDER": "Contact number",
+      "ERROR": "Phone number is required and should contain only numbers."
+    },
+    "ADDRESS": {
+      "TITLE": "Address",
+      "FIRST_LINE": {
+        "LABEL": "First Line",
+        "PLACEHOLDER": "First line",
+        "ERROR": "First Line is required."
+      },
+      "COUNTRY": {
+        "LABEL": "Country",
+        "PLACEHOLDER": "Country",
+        "ERROR": "Country is required."
+      },
+      "STATE": {
+        "LABEL": "State",
+        "PLACEHOLDER": "State",
+        "ERROR": "State is required."
+      },
+      "DISTRICT": {
+        "LABEL": "District",
+        "PLACEHOLDER": "District",
+        "ERROR": "District is required."
+      },
+      "PINCODE": {
+        "LABEL": "Pincode",
+        "PLACEHOLDER": "Pincode",
+        "ERROR": "Pincode is required and should contain only numbers."
+      }
+    },
+    "IMAGE": {
+      "LABEL": "Select Image",
+      "PLACEHOLDER": "Select an image"
+    },
+    "SAVE": "Save",
+    "SAVING": "Saving..."
+  },
+
+  "ADD_CHILDREN_DETAILS": {
+    "TITLE": "Add Children Details",
+    "BACK": "Back",
+    "NEXT": "Next",
+    "PROCESSING": "Processing",
+    "SUBMIT": "Submit",
+    "SUBMITTING": "Submitting"
+  },
+  "CHILD_FORM": {
+    "REQUIRED_FIELDS": "(Fields are required)",
+    "FIRST_NAME": "Child’s First Name",
+    "FIRST_NAME_PLACEHOLDER": "First name",
+    "FIRST_NAME_REQUIRED": "Child’s first name is required.",
+    "MIDDLE_NAME": "Child’s Middle Name",
+    "MIDDLE_NAME_PLACEHOLDER": "Middle name",
+    "LAST_NAME": "Child’s Last Name",
+    "LAST_NAME_PLACEHOLDER": "Last name",
+    "LAST_NAME_REQUIRED": "Child’s last name is required.",
+    "DOB": "Date Of Birth",
+    "DOB_PLACEHOLDER": "Date of birth",
+    "DOB_REQUIRED": "Date of birth is required.",
+    "OTHER_PERMISSIONS": "Other Permissions",
+  "ALLERGY": "Allergy",
+  "ALLERGY_DESC_PLACEHOLDER": "Describe the allergy...",
+  "PHOTO_ALLOWED": "Photo Permission",
+  "PHOTO_DESC_PLACEHOLDER": "Describe photo permission...",
+  "FOOD_ALLERGY": "Food Allergy",
+  "FOOD_DESC_PLACEHOLDER": "Describe the food allergy...",
+  "OTHER_PERMISSION": "Other Permission",
+  "OTHER_PERMISSION_DESC_PLACEHOLDER": "Describe the permission...",
+    "PROFILE_PIC": "Profile Pic",
+    "SELECT_IMAGE": "Select an image",
+    "ADD_CHILD": "Add Another Child"
+  },
+  "PRIMARY_GUARDIAN_FORM": {
+    "PRIMARY_GUARDIAN_INFO": "Primary Guardian Info",
+    "FIELDS_REQUIRED": "(Fields must be required)",
+    "REGISTER_FIRST_NAME": "Register First Name",
+    "FIRST_NAME": "First Name",
+    "REGISTER_FIRST_NAME_REQUIRED": "Register first name is required.",
+    "REGISTER_MIDDLE_NAME": "Register Middle Name",
+    "MIDDLE_NAME": "Middle Name",
+    "REGISTER_LAST_NAME": "Register Last Name",
+    "LAST_NAME": "Last Name",
+    "REGISTER_LAST_NAME_REQUIRED": "Register last name is required.",
+    "OCCUPATION": "Occupation",
+    "REGISTER_EMAIL": "Register Email",
+    "EMAIL_ID": "Email ID",
+    "VALID_EMAIL_REQUIRED": "Register valid email ID is required.",
+    "REGISTER_CONTACT_NO": "Register Contact Number",
+    "CONTACT_NUMBER": "Contact Number",
+    "CONTACT_NO_REQUIRED": "Contact number is required and should contain only numbers.",
+    "ADDRESS": "Address",
+    "ADDRESS_FIRST_LINE": "First Line",
+    "FIRST_LINE": "First Line",
+    "FIRST_LINE_REQUIRED": "First line of address is required.",
+    "COUNTRY": "Country",
+    "COUNTRY_REQUIRED": "Country is required.",
+    "STATE": "State",
+    "STATE_REQUIRED": "State is required.",
+    "DISTRICT": "District",
+    "DISTRICT_REQUIRED": "District is required.",
+    "PINCODE": "Pincode",
+    "PINCODE_REQUIRED": "Pincode is required and should contain only numbers.",
+    "PROFILE_PICTURE": "Profile Picture",
+    "SELECT_IMAGE": "Select an image"
+  },
+  "SECONDARY_GUARDIAN_FORM": {
+    "SECONDARY_GUARDIAN_INFO": "Secondary Guardian Info",
+    "OPTIONAL": "(Optional)",
+    "REGISTER_FIRST_NAME": "Register First Name",
+    "FIRST_NAME": "First Name",
+    "REGISTER_MIDDLE_NAME": "Register Middle Name",
+    "MIDDLE_NAME": "Middle Name",
+    "REGISTER_LAST_NAME": "Register Last Name",
+    "LAST_NAME": "Last Name",
+    "OCCUPATION": "Occupation",
+    "REGISTER_EMAIL": "Register Email",
+    "EMAIL_ID": "Email ID",
+    "VALID_EMAIL_REQUIRED": "Register valid email ID is required.",
+    "REGISTER_CONTACT_NO": "Register Contact Number",
+    "CONTACT_NUMBER": "Contact Number",
+    "CONTACT_NO_REQUIRED": "Contact number is required and should contain only numbers.",
+    "ADDRESS": "Address",
+    "ADDRESS_FIRST_LINE": "First Line",
+    "FIRST_LINE": "First Line",
+    "COUNTRY": "Country",
+    "STATE": "State",
+    "DISTRICT": "District",
+    "PINCODE": "Pincode",
+    "PINCODE_REQUIRED": "Pincode is required and should contain only numbers.",
+    "PROFILE_PICTURE": "Profile Picture",
+    "SELECT_IMAGE": "Select an image"
+  },
+
+
+  "guardian": {
+    "firstName": "Guardian First Name",
+    "middleName": "Guardian Middle Name",
+    "lastName": "Guardian Last Name",
+    "relation": "Guardian Relation",
+    "occupation": "Guardian Occupation",
+    "email": "Guardian Email Address",
+    "contactNo": "Guardian Contact Number",
+    "address": "Address",
+    "firstLine": "First Line",
+    "country": "Country",
+    "state": "State",
+    "district": "District",
+    "pin": "Pincode",
+    "required": {
+      "firstName": "Guardian first name is required.",
+      "lastName": "Guardian last name is required.",
+      "contactNo": "Phone number is required and should contain only numbers.",
+      "firstLine": "First line is required.",
+      "country": "Country is required.",
+      "state": "State is required.",
+      "district": "District is required.",
+      "pin": "Pincode is required and should contain only numbers."
+    },
+    "placeholders": {
+      "firstName": "First name",
+      "middleName": "Middle name",
+      "lastName": "Last name",
+      "relation": "Relation",
+      "occupation": "Occupation",
+      "email": "Email",
+      "contactNo": "Contact number",
+      "firstLine": "First line",
+      "country": "Country",
+      "state": "State",
+      "district": "District",
+      "pin": "Pincode"
+    },
+    "save": "Save"
+  },
+
+  "supervisor": {
+    "firstName": "Supervisor First Name",
+    "middleName": "Supervisor Middle Name",
+    "lastName": "Supervisor Last Name",
+    "email": "Supervisor Email Address",
+    "contactNo": "Supervisor Contact Number",
+    "dob": "Date of Birth",
+    "address": "Address",
+    "firstLine": "First Line",
+    "secondLine": "Second Line",
+    "country": "Country",
+    "state": "State",
+    "district": "District",
+    "pin": "Pincode",
+    "save": "Save",
+    "placeholders": {
+      "firstName": "First name",
+      "middleName": "Middle name",
+      "lastName": "Last name",
+      "email": "Email",
+      "contactNo": "Contact number",
+      "dob": "Date of birth",
+      "firstLine": "First line",
+      "secondLine": "Second line",
+      "country": "Country",
+      "state": "State",
+      "district": "District",
+      "pin": "Pincode"
+    },
+    "required": {
+      "firstName": "Supervisor First Name is required.",
+      "lastName": "Supervisor Last Name is required.",
+      "email": "Supervisor valid email is required.",
+      "contactNo": "Phone Number is required and should contain only numbers.",
+      "firstLine": "First Line is required.",
+      "country": "Country is required.",
+      "state": "State is required.",
+      "district": "District is required.",
+      "pin": "Pincode is required and should contain only numbers."
+    }
+  },
+
+  "AGREE_TERMS": "I agree to the",
+  "TERMS_AND_CONDITIONS": "Terms and Conditions",
+  "TERMS_REQUIRED": "You must accept the Terms and Conditions to continue.",
+  "TERMS_INTRODUCTION": "Welcome to our LittleNest app. Please read these terms carefully before using the application.",
+  "PRIVACY_POLICY": "Privacy Policy",
+  "PRIVACY_POLICY_TEXT": "We securely store and never share child-related data without parental consent.",
+  "PARENTAL_CONSENT": "Parental Consent",
+  "PARENTAL_CONSENT_TEXT": "Only parents or guardians can manage child profiles and activities.",
+  "USAGE_GUIDELINES": "Usage Guidelines",
+  "USAGE_GUIDELINES_TEXT": "Do not misuse the app for unauthorized data collection or harmful activities.",
+  "LIABILITY": "Liability Disclaimer",
+  "LIABILITY_TEXT": "We are not responsible for any misinterpretation of provided information."
+
+
+  
+}

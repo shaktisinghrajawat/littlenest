@@ -1,0 +1,52 @@
+<ion-content fullscreen="true" class="ion-padding-bottom d-flex flex-row justify-content-center align-items-center">
+  <div class="">
+
+    <div class="image bg-light-subtle w-100 p-2">
+      <img src="../assets/avatar/little-nest-logo-2.png" alt="LittleNest"
+        style="width: 50%; height: 50%;  display: block; margin: 0 auto;" />
+      <div class="text-center text-black">
+        <span class="h2 fw-bold">{{ 'APP_NAME' | translate }}</span>
+        <p>{{ 'TAGLINE' | translate }}</p>
+      </div>
+    </div>
+
+    <!-- <div class="text-center">
+      <p>{{ 'WELCOME_MESSAGE' | translate }}</p>
+    </div> -->
+
+    <!-- <div class="d-flex flex-row justify-content-center start-for-free-trial" style="margin-bottom: 1.7rem;">
+      <ion-button (click)="startFreeTrial()" color="warning">{{'START_FREE_TRIAL' | translate}}</ion-button>
+    </div>
+
+    <div class="buttons text-center">
+      <ion-button (click)="signIn()" color="light">{{ 'SIGN_IN' | translate }}</ion-button>
+      <ion-button (click)="register()" color="medium" class="mx-3">{{ 'REGISTER' | translate }}</ion-button>
+    </div> -->
+
+    <div class="main-content p-5">
+      <div class="sign-in text-center mb-5">
+        <p class="h6">Already have an LittleNest account?</p>
+        <ion-button class="w-50" (click)="signIn()">{{ 'SIGN_IN' | translate }}</ion-button>
+      </div>
+
+      <div class="sign-in text-center">
+        <p class="h6">Don`t have an LittleNest account?</p>
+        <ion-button (click)="register()" color="medium" class="w-50">{{ 'REGISTER' | translate }}</ion-button>
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-footer>
+  <!-- Language Switcher -->
+  <div class="text-center">
+    <p>{{ 'SWITCH_LANGUAGE' | translate }}</p>
+    <ion-button [color]="lang === 'en' ? 'primary' : 'medium'" (click)="changeLanguage(false)">{{ 'ENGLISH' |
+      translate
+      }}</ion-button>
+    <ion-button [color]="lang === 'fr' ? 'primary' : 'medium'" (click)="changeLanguage(true)">{{ 'FRENCH' | translate
+      }}</ion-button>
+  </div>
+</ion-footer>

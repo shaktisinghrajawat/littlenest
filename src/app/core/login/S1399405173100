@@ -1,0 +1,150 @@
+// S1399405173100
+
+// import { Injectable } from '@angular/core';
+// import {
+//   HttpInterceptor,
+//   HttpRequest,
+//   HttpHandler,
+//   HttpEvent,
+//   HttpErrorResponse
+// } from '@angular/common/http';
+// import { Observable, throwError, from, BehaviorSubject, of, EMPTY } from 'rxjs';
+// import { catchError, switchMap, filter, take } from 'rxjs/operators';
+// import { LoginService } from 'src/app/core/services/login.service';
+// import { Router } from '@angular/router';
+// import { Location } from '@angular/common';
+// import { AlertController } from '@ionic/angular';
+
+// @Injectable()
+// export class JwtInterceptor implements HttpInterceptor {
+//   private isRefreshing = false;
+//   private refreshTokenSubject = new BehaviorSubject<string | null>(null);
+
+//   constructor(
+//     private loginService: LoginService,
+//     private router: Router,
+//     private location: Location,
+//     private alertController: AlertController
+//   ) {}
+
+//   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+//     return from(this.loginService.GET_ACCESS_TOKEN_FROM_SESSION_STORAGE()).pipe(
+//       switchMap(token => {
+//         if (!token || this.isTokenExpired(token) || this.isTokenExpiringSoon(token)) {
+//           return this.handleTokenRefresh(req, next);
+//         }
+
+//         const cloned = req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+//         return next.handle(cloned).pipe(
+//           catchError(error => {
+//             if (error.status === 401 || error.status === 403) {
+//               return this.handleTokenRefresh(req, next);
+//             }
+//             return throwError(() => error);
+//           })
+//         );
+//       })
+//     );
+//   }
+
+//   private handleTokenRefresh(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+//     if (!this.isRefreshing) {
+//       this.isRefreshing = true;
+//       this.refreshTokenSubject.next(null);
+
+//       return from(this.loginService.GET_REFRESH_TOKEN_FROM_SESSION_STORAGE()).pipe(
+//         switchMap(refreshToken => {
+//           if (!refreshToken) {
+//             this.isRefreshing = false;
+//             this.logoutWithAlert("Session expired. Please login again.");
+//             return EMPTY;
+//           }
+
+//           return this.loginService.refreshAccessToken(refreshToken).pipe(
+//             switchMap((response: any) => {
+//               const newToken = response?.accessToken;
+//               const newRefresh = response?.refreshToken;
+
+//               if (!newToken || !newRefresh) {
+//                 this.isRefreshing = false;
+//                 this.logoutWithAlert("Session expired. Please login again.");
+//                 return EMPTY;
+//               }
+
+//               this.loginService.SET_ACCESS_TOKEN_INTO_SESSION_STORAGE(newToken);
+//               this.loginService.SET_REFRESH_TOKEN_INTO_SESSION_STORAGE(newRefresh);
+//               this.refreshTokenSubject.next(newToken);
+
+//               const cloned = req.clone({ setHeaders: { Authorization: `Bearer ${newToken}` } });
+//               this.isRefreshing = false;
+//               return next.handle(cloned);
+//             }),
+//             catchError(() => {
+//               this.isRefreshing = false;
+//               this.logoutWithAlert("Session expired. Please login again.");
+//               return EMPTY;
+//             })
+//           );
+//         })
+//       );
+//     } else {
+//       return this.refreshTokenSubject.pipe(
+//         filter(token => token !== null),
+//         take(1),
+//         switchMap(token => {
+//           const cloned = req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+//           return next.handle(cloned);
+//         })
+//       );
+//     }
+//   }
+
+//   private async logoutWithAlert(message: string) {
+//     const alert = await this.alertController.create({
+//       header: 'Alert',
+//       message,
+//       buttons: [
+//         {
+//           text: 'LOGIN',
+//           role: 'login',
+//           handler: () => this.performLogout()
+//         }
+//       ]
+//     });
+
+//     await alert.present();
+//   }
+
+//   private performLogout() {
+//     sessionStorage.clear();
+//     localStorage.removeItem('subscriptionEndDate');
+
+//     this.loginService.REMOVE_USER_DETAIL_FROM_SESSION_STORAGE();
+//     this.loginService.REMOVE_USER_PERMISSIONS_FROM_SESSION_STORAGE();
+//     this.loginService.REMOVE_ACCESS_TOKEN_FROM_SESSION_STORAGE();
+//     this.loginService.REMOVE_REFRESH_TOKEN_FROM_SESSION_STORAGE();
+
+//     this.router.navigate(['/little-nest']).then(() => {
+//       this.location.replaceState('/little-nest');
+//     });
+//   }
+
+//   private getTokenExpiration(token: string): number | null {
+//     try {
+//       const payload = JSON.parse(atob(token.split('.')[1]));
+//       return payload?.exp ? payload.exp * 1000 : null;
+//     } catch {
+//       return null;
+//     }
+//   }
+
+//   private isTokenExpired(token: string): boolean {
+//     const exp = this.getTokenExpiration(token);
+//     return !exp || Date.now() >= exp;
+//   }
+
+//   private isTokenExpiringSoon(token: string): boolean {
+//     const exp = this.getTokenExpiration(token);
+//     return !exp || exp <= Date.now() + 60 * 60 * 1000; // 1 hour
+//   }
+// }

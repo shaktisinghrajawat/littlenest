@@ -1,0 +1,102 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/reports"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'CHILD_REPORT.TITLE' | translate: { date: currentDate | date } }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <!-- Date Filter -->
+  <div class="d-flex justify-content-end align-items-center px-3 pt-3 mb-3">
+    <label for="selectDate" class="me-2">{{ 'CHILD_REPORT.FILTER' | translate }}:</label>
+    <input (change)="onChangeDate($event)" type="date" class="form-control w-50" id="selectDate"
+      [value]="currentDate | date:'yyyy-MM-dd'" [max]="maxDate" />
+  </div>
+
+  <div *ngIf="childReport.length > 0; else noData" class="container p-0">
+    <ion-card *ngFor="let report of childReport" class="m-2">
+      <ion-card-content>
+        <!-- Child Image Section -->
+        <div class="text-center mb-3" *ngIf="report?.imageFile">
+          <img [src]="'data:image/jpeg;base64,' + report.imageFile | sanitize" alt="Child Image" />
+        </div>
+
+        <!-- Report Details -->
+        <ion-item lines="lines" color="none">
+          <ion-label>
+            <h5>{{ 'CHILD_REPORT.REPORT' | translate }} - {{ childReport.indexOf(report) + 1 }}</h5>
+            <p>{{ report?.date | date: 'shortTime' }}</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="report?.emotionExpression" lines="lines" color="none">
+          <ion-label>
+            <div class="d-flex flex-row justify-content-start mb-1">
+             <h6>{{ 'CHILD_REPORT.ACTIVITY_EXPRESSION' | translate }}</h6>
+            </div>
+            <p>{{ report?.emotionExpression | titlecase }}</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="report?.lunch" lines="lines" color="none">
+          <ion-label>
+            <div class="d-flex flex-row justify-content-start mb-1">
+              <ion-icon name="restaurant-outline" class="text-bg-secondary me-2"></ion-icon>
+              <h6>{{ 'CHILD_REPORT.LUNCH' | translate }}</h6>
+            </div>
+            <p>{{ report?.lunch | titlecase }}</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="report?.napHours || report?.napMinutes" lines="lines" color="none">
+          <ion-label>
+            <div class="d-flex flex-row justify-content-start mb-1">
+              <ion-icon name="bed-outline" class="text-info me-2"></ion-icon>
+              <h6>{{ 'CHILD_REPORT.NAP' | translate }}</h6>
+            </div>
+            <p>{{ report?.napHours }} H<span *ngIf="report?.napMinutes > 0"> : {{ report?.napMinutes }} M</span>
+            </p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item
+          *ngIf="(report?.diaperingWet && report?.diaperingWet !== '00:00') || (report?.diaperingBM && report?.diaperingBM !== '00:00')"
+          lines="lines" color="none">
+          <ion-label>
+            <div class="d-flex flex-row justify-content-start mb-1">
+              <ion-icon name="water-outline" class="text-warning me-2"></ion-icon>
+              <h6>{{ 'CHILD_REPORT.DIAPERING' | translate }}</h6>
+            </div>
+            <p *ngIf="report?.diaperingWet && report?.diaperingWet !== '00:00'">{{ 'CHILD_REPORT.WET' | translate }} :
+              {{
+              report?.diaperingWet | time12Hour}}</p>
+            <p *ngIf="report?.diaperingBM && report?.diaperingBM !== '00:00'">{{ 'CHILD_REPORT.BM' | translate }} : {{
+              report?.diaperingBM | time12Hour}}</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="report?.snack" lines="lines" color="none">
+          <ion-label>
+            <div class="d-flex flex-row justify-content-start mb-1">
+              <ion-icon name="fast-food-outline" class="text-danger me-2"></ion-icon>
+              <h6>{{ 'CHILD_REPORT.SNACK' | translate }}</h6>
+            </div>
+            <p>{{ report?.snack | titlecase }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- No Data Placeholder -->
+  <ng-template #noData>
+    <div class="no-data-container">
+      <img src="../assets/no-data.svg" alt="No Data Available" class="no-data-image" />
+      <p class="no-data-text">{{ 'CHILD_REPORT.NO_REPORTS' | translate }}</p>
+    </div>
+  </ng-template>
+
+</ion-content>

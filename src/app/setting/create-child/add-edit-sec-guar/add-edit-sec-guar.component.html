@@ -1,0 +1,125 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/setting/add-children-details/primary-guardian-info"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      {{ 'SECONDARY_GUARDIAN_FORM.SECONDARY_GUARDIAN_INFO' | translate }} 
+      {{ 'SECONDARY_GUARDIAN_FORM.OPTIONAL' | translate }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="secondaryGuardianForm">
+
+    <!-- Image and Name Section -->
+    <ion-item lines="none">
+      <ion-avatar slot="start" (click)="selectImageSource()" class="camera-icon-wrapper">
+        <ng-container *ngIf="!base64Image; else showImage">
+          <ion-icon name="camera-outline" size="large"></ion-icon>
+        </ng-container>
+        <ng-template #showImage>
+          <img [src]="base64Image | sanitize" alt="Guardian" />
+        </ng-template>
+      </ion-avatar>
+
+      <ion-label class="ion-text-wrap">
+        <ion-item>
+          <ion-input formControlName="firstName" type="text"
+                     [placeholder]="'SECONDARY_GUARDIAN_FORM.FIRST_NAME' | translate"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input formControlName="lastName" type="text"
+                     [placeholder]="'SECONDARY_GUARDIAN_FORM.LAST_NAME' | translate"></ion-input>
+        </ion-item>
+      </ion-label>
+    </ion-item>
+
+    <!-- Middle Name -->
+    <ion-item>
+      <ion-input formControlName="middleName" type="text"
+                 [placeholder]="'SECONDARY_GUARDIAN_FORM.MIDDLE_NAME' | translate"></ion-input>
+    </ion-item>
+
+    <!-- Occupation -->
+    <ion-item>
+      <ion-input formControlName="occupation" type="text"
+                 [placeholder]="'SECONDARY_GUARDIAN_FORM.OCCUPATION' | translate"></ion-input>
+    </ion-item>
+
+    <!-- Email -->
+    <ion-item>
+      <ion-input type="email" formControlName="emailId"
+                 [placeholder]="'SECONDARY_GUARDIAN_FORM.REGISTER_EMAIL' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="secondaryGuardianForm.get('emailId')?.invalid && secondaryGuardianForm.get('emailId')?.touched"
+         class="text-danger ion-padding-start">
+      {{ 'SECONDARY_GUARDIAN_FORM.VALID_EMAIL_REQUIRED' | translate }}
+    </div>
+
+    <!-- Contact Number -->
+    <ion-item>
+      <ion-input type="tel" formControlName="contactNo"
+                 [placeholder]="'SECONDARY_GUARDIAN_FORM.REGISTER_CONTACT_NO' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="secondaryGuardianForm.get('contactNo')?.invalid && secondaryGuardianForm.get('contactNo')?.touched"
+         class="text-danger ion-padding-start">
+      {{ 'SECONDARY_GUARDIAN_FORM.CONTACT_NO_REQUIRED' | translate }}
+    </div>
+
+    <!-- Address Title -->
+    <!-- <div class="ion-padding-start ion-padding-top">
+      <h5>{{ 'SECONDARY_GUARDIAN_FORM.ADDRESS' | translate }} : -</h5>
+    </div>
+
+    <ion-item>
+      <ion-input formControlName="firstLine" type="text"
+                 [placeholder]="'SECONDARY_GUARDIAN_FORM.ADDRESS_FIRST_LINE' | translate"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input formControlName="country" type="text"
+                 [placeholder]="'SECONDARY_GUARDIAN_FORM.COUNTRY' | translate"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input formControlName="state" type="text"
+                 [placeholder]="'SECONDARY_GUARDIAN_FORM.STATE' | translate"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input formControlName="district" type="text"
+                 [placeholder]="'SECONDARY_GUARDIAN_FORM.DISTRICT' | translate"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input formControlName="pin" type="text"
+                 [placeholder]="'SECONDARY_GUARDIAN_FORM.PINCODE' | translate"></ion-input>
+    </ion-item>
+    <div *ngIf="secondaryGuardianForm.get('pin')?.invalid && secondaryGuardianForm.get('pin')?.touched"
+         class="text-danger ion-padding-start">
+      {{ 'SECONDARY_GUARDIAN_FORM.PINCODE_REQUIRED' | translate }}
+    </div> -->
+
+    <div class="ion-margin-top text-center w-100">
+      <ion-button color="medium" (click)="back()">
+        <ion-icon name="arrow-back-circle-outline"></ion-icon>
+        &nbsp;{{ 'ADD_CHILDREN_DETAILS.BACK' | translate }}
+      </ion-button>
+
+      <ion-button (click)="next()" [disabled]="isLoading">
+        <ng-container *ngIf="!isLoading; else processing">
+          {{ 'ADD_CHILDREN_DETAILS.NEXT' | translate }}&nbsp;
+          <ion-icon name="arrow-forward-circle-outline"></ion-icon>
+        </ng-container>
+        <ng-template #processing>
+          {{ 'ADD_CHILDREN_DETAILS.PROCESSING' | translate }}...
+          <ion-spinner name="crescent" class="spinner"></ion-spinner>
+        </ng-template>
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>

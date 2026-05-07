@@ -1,0 +1,69 @@
+<ion-content>
+  <div id="container">
+    <ion-card class="p-0" id="ion-card">
+      <ion-card-header>
+        <ion-card-title class="text-center">Select Your Plan</ion-card-title>
+      </ion-card-header>
+      <ion-card-content class="p-0">
+
+        <ion-grid>
+          <ion-row>
+            <ion-col size="6" *ngFor="let plan of subscriptionList">
+              <div class="plan-card" [class.selected]="selectedPlan?.id === plan.id" (click)="selectPlan(plan)">
+                <ion-icon [name]="getPlanIcon(plan.planName)" class="plan-icon"></ion-icon>
+                <h5 class="plan-title">{{ plan.planName | titlecase }} ({{ plan.numOfDays }} Days)</h5>
+                <p class="plan-price">${{ plan.planPrice }}/{{ plan.numOfDays === 365 ? 'year' : 'month' }}</p>
+                <p class="plan-limit">Max Children: {{ plan.maxNumOfChild }}</p>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <div *ngIf="!selectedPlan && formSubmitted" class="text-danger text-center mt-2">
+          Please select a plan.
+        </div>
+
+        <form [formGroup]="subscriptionForm" class="p-2">
+          <!-- Username -->
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" formControlName="username" class="form-control"
+              placeholder="Enter your username">
+            <div *ngIf="subscriptionForm.get('username')?.invalid && subscriptionForm.get('username')?.touched"
+              class="text-danger mt-1">
+              Username is required.
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" formControlName="password" class="form-control"
+              placeholder="Enter your password">
+            <div *ngIf="subscriptionForm.get('password')?.invalid && subscriptionForm.get('password')?.touched"
+              class="text-danger mt-1">
+              Password is required.
+            </div>
+          </div>
+        </form>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Action Buttons -->
+    <div class="d-flex flex-row justify-content-between mt-2 ps-2 pe-2 w-100">
+      <ion-button color="medium" (click)="goBack()">Cancel</ion-button>
+
+      <ion-button (click)="next()" [disabled]="isLoading">
+        <ng-container *ngIf="!isLoading; else processing">
+          Next <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+        </ng-container>
+        <ng-template #processing>
+          Processing...
+          <ion-spinner name="crescent"></ion-spinner>
+        </ng-template>
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

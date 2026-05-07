@@ -1,0 +1,84 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Add Children</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="d-flex flex-row justify-content-start p-3 mt-2">
+    <ion-button (click)="backButton()" color="secondary">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </ion-button>
+    <ion-title>Add Children Details</ion-title>
+  </div>
+
+  <form [formGroup]="createChildForm">
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Children Information Form</ion-card-title>
+        <ion-card-subtitle><span class="text-danger">*</span> (Fields must requires)</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="form-group"
+          [class.invalid]="createChildForm.get('firstName')?.invalid && createChildForm.get('firstName')?.touched">
+          <label for="firstName">Child’s First Name<span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="firstName" formControlName="firstName" placeholder="First name">
+          <div *ngIf="createChildForm.get('firstName')?.invalid && createChildForm.get('firstName')?.touched"
+            class="error-message">
+            Child’s first name required.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="middleName">Child’s Middle Name</label>
+          <input type="text" class="form-control" id="middleName" formControlName="middleName"
+            placeholder="Middle name">
+        </div>
+
+        <div class="form-group"
+          [class.invalid]="createChildForm.get('lastName')?.invalid && createChildForm.get('lastName')?.touched">
+          <label for="lastName">Child’s Last Name<span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="lastName" formControlName="lastName" placeholder="Last name">
+          <div *ngIf="createChildForm.get('lastName')?.invalid && createChildForm.get('lastName')?.touched"
+            class="error-message">
+            Child’s last name is required.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pic">Profile Pic</label>
+          <input type="file" (change)="onFileSelected($event,'child')" class="form-control" id="pic"
+            formControlName="pic" accept="image/*">
+        </div>
+
+        <div class="form-group">
+          <label for="supervisor">Supervisor Name<span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="supervisor" id="supervisor">
+            <option value="" disabled selected>Select</option>
+            <option *ngFor="let data of supervisorList" [value]="data.id">{{data?.firstName |titlecase}}
+              {{data?.middleName |titlecase}} {{data?.lastName |titlecase}}</option>
+          </select>
+          <div *ngIf="createChildForm.get('supervisor')?.invalid && createChildForm.get('supervisor')?.touched"
+            class="error-message">
+            Supervisor name is required
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="mx-3 mb-3">
+      <ion-button (click)="submit()">
+        Submit&nbsp;
+        <ion-icon name="save-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+  </form>
+
+</ion-content>

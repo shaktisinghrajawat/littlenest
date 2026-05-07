@@ -1,0 +1,22 @@
+ion-card {
+
+    ion-item {
+        ion-label {
+            ion-icon {
+                font-size: 1.3rem;
+            }
+        }
+    }
+}
+
+.card-content-ios,
+.card-content-md {
+    -webkit-padding-start: 0;
+    padding-inline-start: 2px;
+    -webkit-padding-end: 0;
+    padding-inline-end: 2px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: 1rem;
+    line-height: 1.4;
+}

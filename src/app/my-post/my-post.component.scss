@@ -1,0 +1,93 @@
+.content-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.image-container {
+  width: 100%; /* Full width of the column */
+  max-width: 200px; /* Fixed width for the container */
+  height: 200px; /* Fixed height for the container */
+  position: relative; /* Enables positioning of the icon */
+  overflow: hidden; /* Ensures no content overflows the container */
+  border-radius: 8px; /* Optional: Rounded corners for the container */
+  margin: 0 auto; /* Center the container in the column */
+}
+
+.post-image {
+  width: 100%; /* Ensures the image fills the container's width */
+  height: 100%; /* Ensures the image fills the container's height */
+  object-fit: cover; /* Ensures proper scaling and cropping */
+  display: block; /* Removes any inline space issues */
+}
+
+.menu-icon {
+  position: absolute;
+  top: 10px; /* Position the icon near the top */
+  right: 10px; /* Position the icon near the right edge */
+  color: #ff0606; /* Icon color */
+  background-color: #fff; /* Semi-transparent background for visibility */
+  border-radius: 50%; /* Circular background */
+  padding: 5px; /* Padding inside the circle */
+  font-size: 18px; /* Size of the icon */
+  cursor: pointer; /* Indicates clickability */
+  z-index: 10; /* Ensures the icon is above the image */
+  transition: background-color 0.3s ease;
+}
+
+.description-container {
+  width: 100%; /* Full width for the column */
+  max-width: 200px; /* Consistent width with the image container */
+  height: 200px; /* Same height as the image container */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #ccc; /* Optional: Border to visually separate the content */
+  border-radius: 8px; /* Same as image container */
+  padding: 10px; /* Padding for the content */
+  position: relative; /* Enables positioning of the icon */
+  text-align: center; /* Center the text */
+  overflow: hidden; /* Ensures no content overflows */
+}
+
+.post-description {
+  font-size: 14px;
+  color: #333; /* Text color */
+  margin: 0; /* Remove default margins */
+  overflow: hidden; /* Avoid overflow of long text */
+  text-overflow: ellipsis; /* Add ellipsis for overflowing text */
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+.description-icon {
+  top: 5px; /* Adjust the icon position for descriptions */
+  right: 5px;
+  font-size: 16px; /* Slightly smaller for descriptions */
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}

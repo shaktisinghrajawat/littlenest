@@ -1,0 +1,20 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="little-home/profile"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Edit My profile</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+    <ng-container *ngIf="myQueryParam ==='supervisor' || myQueryParam ==='owner'">
+        <app-edit-supervisor [userId]="userId"></app-edit-supervisor>
+    </ng-container>
+
+    <ng-container *ngIf="myQueryParam === 'guardian'">
+        <app-edit-parents [userId]="userId"></app-edit-parents>
+    </ng-container>
+
+</ion-content>

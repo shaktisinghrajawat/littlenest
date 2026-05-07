@@ -1,0 +1,90 @@
+<form [formGroup]="step1Form">
+
+  <!-- First Name -->
+  <ion-item>
+    <ion-input type="text" formControlName="firstName" [placeholder]="'FIRST_NAME_PLACEHOLDER' | translate"></ion-input>
+  </ion-item>
+  <div *ngIf="step1Form.get('firstName')?.invalid && step1Form.get('firstName')?.touched" class="error-message mx-3">
+    {{ 'FIRST_NAME_REQUIRED' | translate }}
+  </div>
+
+  <!-- Last Name -->
+  <ion-item>
+    <ion-input type="text" formControlName="lastName" [placeholder]=" 'LAST_NAME_PLACEHOLDER' | translate "></ion-input>
+  </ion-item>
+  <div *ngIf="step1Form.get('lastName')?.invalid && step1Form.get('lastName')?.touched" class="error-message mx-3">
+    {{ 'LAST_NAME_REQUIRED' | translate }}
+  </div>
+
+  <!-- Email -->
+  <ion-item>
+    <ion-input type="email" formControlName="email" [placeholder]="'EMAIL_PLACEHOLDER' | translate"></ion-input>
+  </ion-item>
+  <div *ngIf="step1Form.get('email')?.invalid && step1Form.get('email')?.touched" class="error-message mx-3">
+    {{ 'EMAIL_REQUIRED' | translate }}
+  </div>
+
+  <!-- Password -->
+  <ion-item>
+    <ion-input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+      [placeholder]="'PASSWORD_PLACEHOLDER' | translate"></ion-input>
+    <ion-icon slot="end" (click)="togglePasswordVisibility()" [name]="showPassword ? 'eye-outline' : 'eye-off-outline'">
+    </ion-icon>
+  </ion-item>
+  <div *ngIf="step1Form.get('password')?.hasError('pattern')" class="error-message mx-3">
+    {{ 'PASSWORD_PATTERN_ERROR' | translate }}
+  </div>
+  <div *ngIf="step1Form.get('password')?.hasError('whitespace')" class="error-message mx-3">
+    {{ 'PASSWORD_WHITESPACE_ERROR' | translate }}
+  </div>
+  <div *ngIf="step1Form.get('password')?.hasError('required') && step1Form.get('password')?.touched"
+    class="error-message mx-3">
+    {{ 'PASSWORD_REQUIRED' | translate }}
+  </div>
+
+  <!-- Confirm Password -->
+  <ion-item>
+    <ion-input [type]="confirmPasswordVisible ? 'text' : 'password'" formControlName="conformPassword"
+      [placeholder]="'CONFIRM_PASSWORD_PLACEHOLDER' | translate"></ion-input>
+    <ion-icon slot="end" (click)="confirmPasswordVisible = !confirmPasswordVisible"
+      [name]="confirmPasswordVisible ? 'eye-outline' : 'eye-off-outline'">
+    </ion-icon>
+  </ion-item>
+  <div *ngIf="step1Form.get('conformPassword')?.hasError('required') && step1Form.get('conformPassword')?.touched"
+    class="error-message mx-3">
+    {{ 'CONFIRM_PASSWORD_REQUIRED' | translate }}
+  </div>
+  <div *ngIf="step1Form.get('conformPassword')?.hasError('confirm')" class="error-message mx-3">
+    {{ 'CONFIRM_PASSWORD_MISMATCH' | translate }}
+  </div>
+
+  <!-- Privacy Agreement -->
+  <ion-item class="mt-3" lines="none">
+    <ion-checkbox slot="start" formControlName="termsAccepted"></ion-checkbox>
+    <ion-label class="ion-text-wrap">
+      I agree to
+      <a (click)="openPolicyModal('privacy')" class="text-primary">Privacy Policy</a>
+      and
+      <a (click)="openPolicyModal('user')" class="text-primary">User Agreement</a>
+    </ion-label>
+  </ion-item>
+
+</form>
+
+<!-- Terms and Conditions Modal -->
+<ion-modal [isOpen]="isModalOpen" (didDismiss)="isModalOpen = false">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>{{ modalTitle | titlecase }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="isModalOpen = false">Close</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <div [innerHTML]="modalContent"></div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

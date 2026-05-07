@@ -1,0 +1,27 @@
+.clickable-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: rgba(56, 128, 255, 0.1);
+    /* Light blue background */
+    border-radius: 50%;
+}
+
+.clickable-icon ion-icon {
+    font-size: 24px;
+    color: #3880ff;
+    /* Blue */
+}
+
+.card-content-ios,.card-content-md {
+    -webkit-padding-start: 0;
+    padding-inline-start: 2px;
+    -webkit-padding-end: 0;
+    padding-inline-end: 2px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: 1rem;
+    line-height: 1.4;
+}

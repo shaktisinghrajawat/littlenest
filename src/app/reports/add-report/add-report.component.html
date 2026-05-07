@@ -1,0 +1,144 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/reports"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'DAILY_REPORT.TITLE' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="ion-padding-bottom">
+
+  <ion-segment [(ngModel)]="ionSegment" class="p-2">
+    <ion-segment-button value="nap">
+      <ion-label>{{ 'DAILY_REPORT.NAP' | translate }}</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="diapering">
+      <ion-label>{{ 'DAILY_REPORT.DIAPERING' | translate }}</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="lunch">
+      <ion-label>{{ 'DAILY_REPORT.LUNCH_SNACKS' | translate }}</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="activity">
+      <ion-label>{{ 'DAILY_REPORT.ACTIVITY' | translate }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div class="segment-content p-3">
+    <form [formGroup]="activityForm">
+
+      <!-- Nap Section -->
+      <div *ngIf="ionSegment === 'nap'" class="mt-2">
+        <h3>{{ 'DAILY_REPORT.NAP_DETAILS' | translate }}</h3>
+        <div class="form-group mt-3">
+          <div class="row">
+            <div class="col">
+              <label class="form-label">{{ 'DAILY_REPORT.HOURS' | translate }}</label>
+              <input type="number" class="form-control" formControlName="napHours" placeholder="{{ 'DAILY_REPORT.HOURS' | translate }}">
+            </div>
+            <div class="col">
+              <label class="form-label">{{ 'DAILY_REPORT.MINUTES' | translate }}</label>
+              <input type="number" class="form-control" formControlName="napMinutes" placeholder="{{ 'DAILY_REPORT.MINUTES' | translate }}">
+            </div>
+          </div>
+        </div>
+        <ion-button expand="block" (click)="navigateTo('diapering')">{{ 'DAILY_REPORT.NEXT_DIAPERING' | translate }}</ion-button>
+        <ion-button color="tertiary" expand="block" (click)="generateReport()" [disabled]="isLoading">
+          <ng-container *ngIf="!isLoading; else adding">
+            {{ 'DAILY_REPORT.SUBMIT_REPORT' | translate }} <ion-icon name="bookmark-outline"></ion-icon>
+          </ng-container>
+          <ng-template #adding>
+            {{ 'DAILY_REPORT.ADDING_REPORT' | translate }}
+            <ion-spinner name="crescent" class="spinner"></ion-spinner>
+          </ng-template>
+        </ion-button>
+      </div>
+
+      <!-- Diapering Section -->
+      <div *ngIf="ionSegment === 'diapering'" class="mt-2">
+        <h3>{{ 'DAILY_REPORT.DIAPERING_DETAILS' | translate }}</h3>
+        <div class="form-group mt-3">
+          <div class="row">
+            <div class="col">
+              <label class="form-label">{{ 'DAILY_REPORT.WET_TIME' | translate }}</label>
+              <input type="time" class="form-control" formControlName="wetTime">
+            </div>
+            <div class="col">
+              <label class="form-label">{{ 'DAILY_REPORT.DRY_TIME' | translate }}</label>
+              <input type="time" class="form-control" formControlName="dryTime">
+            </div>
+          </div>
+        </div>
+        <ion-button expand="block" (click)="navigateTo('nap')" color="medium">{{ 'DAILY_REPORT.PREVIOUS_NAP' | translate }}</ion-button>
+        <ion-button color="tertiary" expand="block" (click)="generateReport()" [disabled]="isLoading">
+          <ng-container *ngIf="!isLoading; else adding">
+            {{ 'DAILY_REPORT.SUBMIT_REPORT' | translate }} <ion-icon name="bookmark-outline"></ion-icon>
+          </ng-container>
+          <ng-template #adding>
+            {{ 'DAILY_REPORT.ADDING_REPORT' | translate }}
+            <ion-spinner name="crescent" class="spinner"></ion-spinner>
+          </ng-template>
+        </ion-button>
+        <ion-button expand="block" (click)="navigateTo('lunch')">{{ 'DAILY_REPORT.NEXT_LUNCH' | translate }}</ion-button>
+      </div>
+
+      <!-- Lunch & Snacks Section -->
+      <div *ngIf="ionSegment === 'lunch'" class="mt-2">
+        <h3>{{ 'DAILY_REPORT.LUNCH_SNACKS' | translate }}</h3>
+        <div class="form-group mt-3">
+          <label class="form-label">{{ 'DAILY_REPORT.LUNCH' | translate }}</label>
+          <input type="text" class="form-control" formControlName="lunchDetails" placeholder="{{ 'DAILY_REPORT.LUNCH' | translate }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">{{ 'DAILY_REPORT.SNACK' | translate }}</label>
+          <textarea class="form-control" formControlName="snackDetails" rows="2" placeholder="{{ 'DAILY_REPORT.SNACK' | translate }}"></textarea>
+        </div>
+        <ion-button expand="block" (click)="navigateTo('diapering')" color="medium">{{ 'DAILY_REPORT.PREVIOUS_DIAPERING' | translate }}</ion-button>
+        <ion-button color="tertiary" expand="block" (click)="generateReport()" [disabled]="isLoading">
+          <ng-container *ngIf="!isLoading; else adding">
+            {{ 'DAILY_REPORT.SUBMIT_REPORT' | translate }} <ion-icon name="bookmark-outline"></ion-icon>
+          </ng-container>
+          <ng-template #adding>
+            {{ 'DAILY_REPORT.ADDING_REPORT' | translate }}
+            <ion-spinner name="crescent" class="spinner"></ion-spinner>
+          </ng-template>
+        </ion-button>
+        <ion-button expand="block" (click)="navigateTo('activity')">{{ 'DAILY_REPORT.NEXT_ACTIVITY' | translate }}</ion-button>
+      </div>
+
+      <!-- Activity Section -->
+      <div *ngIf="ionSegment === 'activity'" class="mt-2">
+        <h3>{{ 'DAILY_REPORT.ACTIVITY_DETAILS' | translate }}</h3>
+        <div class="form-group mt-3">
+          <label>{{ 'DAILY_REPORT.SELECT_IMAGE' | translate }}</label>
+          <div class="image-upload-container" (click)="selectImageSource()">
+            <div class="image-preview" *ngIf="base64Image">
+              <img [src]="base64Image | sanitize" alt="Selected Image" />
+            </div>
+            <div *ngIf="!base64Image" class="add-icon-container">
+              <ion-icon name="add-outline" class="add-icon"></ion-icon>
+              <p>{{ 'DAILY_REPORT.SELECT_IMAGE' | translate }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">{{ 'DAILY_REPORT.ACTIVITY_DESCRIPTION' | translate }}</label>
+          <textarea class="form-control" formControlName="activityDescription" rows="3" placeholder="{{ 'DAILY_REPORT.ACTIVITY_DESCRIPTION' | translate }}"></textarea>
+        </div>
+        <ion-button expand="block" (click)="navigateTo('lunch')" color="medium">{{ 'DAILY_REPORT.PREVIOUS_LUNCH' | translate }}</ion-button>
+        <ion-button color="tertiary" expand="block" (click)="generateReport()" [disabled]="isLoading">
+          <ng-container *ngIf="!isLoading; else adding">
+            {{ 'DAILY_REPORT.SUBMIT_REPORT' | translate }} <ion-icon name="bookmark-outline"></ion-icon>
+          </ng-container>
+          <ng-template #adding>
+            {{ 'DAILY_REPORT.ADDING_REPORT' | translate }}
+            <ion-spinner name="crescent" class="spinner"></ion-spinner>
+          </ng-template>
+        </ion-button>
+      </div>
+
+    </form>
+  </div>
+
+</ion-content>

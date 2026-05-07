@@ -1,0 +1,65 @@
+.profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+}
+
+.avatar-container {
+    position: relative;
+    display: inline-block;
+}
+
+.user-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    // border: 3px solid #3880ff;
+}
+
+.details-card {
+    margin: 10px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+ion-segment {
+    margin: 10px 0;
+}
+
+ion-card-title {
+    font-weight: bold;
+}
+
+ion-card-content p {
+    margin-bottom: 8px;
+}
+
+.user-info {
+    text-align: center;
+}
+
+.user-email {
+    font-size: 14px;
+}
+
+ion-label {
+    span {
+        font-size: 15px;
+    }
+}
+
+ion-icon {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.card-content-ios,.card-content-md {
+    -webkit-padding-start: 0;
+    padding-inline-start: 0px;
+    -webkit-padding-end: 0;
+    padding-inline-end: 0px;
+    font-size: 1rem;
+    line-height: 1.4;
+}
